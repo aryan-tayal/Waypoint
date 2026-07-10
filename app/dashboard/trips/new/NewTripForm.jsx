@@ -3,7 +3,7 @@ import { createTrip } from "@/actions/trips";
 import { useForm } from "react-hook-form";
 import { redirect } from "next/navigation";
 
-const NewTripForm = () => {
+const NewTripForm = ({}) => {
   const {
     register,
     handleSubmit,
