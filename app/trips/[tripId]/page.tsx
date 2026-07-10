@@ -1,5 +1,5 @@
-import { getTrip } from "@/services/trips/[tripId]";
-import { notFound } from "next/navigation";
+import { getTrip, deleteTrip } from "@/services/trips/[tripId]";
+import { notFound, redirect } from "next/navigation";
 // Types
 interface TripProps {
   params: Promise<{ tripId: string }>;
@@ -11,6 +11,12 @@ const Trip = async ({ params }: TripProps) => {
   if (!trip) {
     notFound();
   }
+  const handleDelete = async () => {
+    "use server";
+    if (await deleteTrip(tripId)) {
+      redirect("/dashboard/trips");
+    }
+  };
   return (
     <div>
       Trip # {String(trip._id)}
@@ -20,6 +26,9 @@ const Trip = async ({ params }: TripProps) => {
         {trip.endDate && ` - ${trip.endDate.toDateString()}`}
       </span>
       <span>{trip.endDate ? "Completed" : "Ongoing"}</span>
+      <form action={handleDelete}>
+        <button type="submit">Delete Trip</button>
+      </form>
     </div>
   );
 };
