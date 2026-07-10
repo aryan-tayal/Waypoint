@@ -1,6 +1,5 @@
 import { getAllTrips } from "@/services/dashboard/trips";
 import Link from "next/link";
-import { notFound } from "next/navigation";
 
 const Trips = async () => {
   const trips = await getAllTrips();
