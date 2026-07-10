@@ -1,10 +1,23 @@
+import { getAllTrips } from "@/services/dashboard/trips";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 
-const Trips = () => {
+const Trips = async () => {
+  const trips = await getAllTrips();
   return (
     <div>
       All Trips <Link href="/dashboard/trips/new">New Trip</Link>
-      <Link href="/trips/1">Trip #1</Link>
+      {!trips || trips.length == 0 ? (
+        "No trips added."
+      ) : (
+        <ul>
+          {trips.map((t) => (
+            <li>
+              <Link href={`/trips/${t._id}`}>{t.title}</Link>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 };
