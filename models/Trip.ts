@@ -3,8 +3,8 @@ import mongoose, { Model } from "mongoose";
 interface ITrip {
   isPublic: boolean;
   title: string;
-  startDate: string;
-  endDate: string;
+  startDate: Date;
+  endDate: Date;
 }
 
 const TripSchema = new mongoose.Schema({

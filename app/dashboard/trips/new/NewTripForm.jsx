@@ -24,16 +24,16 @@ const NewTripForm = () => {
         />
       </div>
       <div>
-        <label htmlFor="start">Start Date</label>
+        <label htmlFor="startDate">Start Date</label>
         <input
           type="date"
-          id="start"
-          {...register("start", { required: true })}
+          id="startDate"
+          {...register("startDate", { required: true })}
         />
       </div>
       <div>
-        <label htmlFor="start">End Date</label>
-        <input type="date" id="start" {...register("end")} />
+        <label htmlFor="endDate">End Date</label>
+        <input type="date" id="endDate" {...register("endDate")} />
       </div>
       <div>
         <label htmlFor="isPublic">Make Public</label>

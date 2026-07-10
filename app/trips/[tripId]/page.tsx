@@ -15,6 +15,11 @@ const Trip = async ({ params }: TripProps) => {
     <div>
       Trip # {String(trip._id)}
       <h1>{trip.title}</h1>
+      <span>
+        {trip.startDate.toDateString()}{" "}
+        {trip.endDate && ` - ${trip.endDate.toDateString()}`}
+      </span>
+      <span>{trip.endDate ? "Completed" : "Ongoing"}</span>
     </div>
   );
 };
