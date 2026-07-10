@@ -10,7 +10,6 @@ interface ITrip {
 const TripSchema = new mongoose.Schema({
   isPublic: {
     type: Boolean,
-    required: true,
   },
   title: {
     type: String,

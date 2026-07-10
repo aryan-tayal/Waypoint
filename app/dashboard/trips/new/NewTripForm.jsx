@@ -1,6 +1,7 @@
 "use client";
 import { createTrip } from "@/actions/trips";
 import { useForm } from "react-hook-form";
+import { redirect } from "next/navigation";
 
 const NewTripForm = () => {
   const {
@@ -9,7 +10,8 @@ const NewTripForm = () => {
     formState: { errors },
   } = useForm();
   const handleCreateTrip = async (data) => {
-    await createTrip(data);
+    const { id } = await createTrip(data);
+    redirect(`/trips/${id}`);
   };
   return (
     <form onSubmit={handleSubmit(handleCreateTrip)}>
@@ -35,11 +37,7 @@ const NewTripForm = () => {
       </div>
       <div>
         <label htmlFor="isPublic">Make Public</label>
-        <input
-          type="checkbox"
-          id="isPublic"
-          {...register("isPublic", { required: true })}
-        />
+        <input type="checkbox" id="isPublic" {...register("isPublic")} />
       </div>
       <div>
         <button type="submit">Create</button>

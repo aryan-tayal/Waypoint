@@ -10,6 +10,16 @@ interface TripFormData {
 }
 
 export async function createTrip(data: TripFormData) {
-  await dbConnect();
-  await Trip.create(data);
+  try {
+    console.log("hi");
+    await dbConnect();
+    const trip = await Trip.create(data);
+    console.log("hi");
+    if (!trip) {
+      throw new Error("Error in creating new trip.");
+    }
+    return { id: trip._id.toString() };
+  } catch (e) {
+    throw new Error("Error in creating new trip.");
+  }
 }

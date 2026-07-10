@@ -11,7 +11,7 @@ const Trips = async () => {
       ) : (
         <ul>
           {trips.map((t) => (
-            <li>
+            <li key={String(t._id)}>
               <Link href={`/trips/${t._id}`}>{t.title}</Link>
             </li>
           ))}
