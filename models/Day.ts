@@ -1,27 +1,6 @@
-import mongoose, { Model, mongo } from "mongoose";
+import mongoose, { Model } from "mongoose";
+import type Block from "@/types/block";
 
-interface BaseBlock {
-  _id: mongoose.ObjectId;
-  type: "text" | "budget" | "location" | "image" | "stay";
-  order: number;
-}
-interface TextBlock extends BaseBlock {
-  type: "text";
-  content: string;
-}
-interface BudgetBlock extends BaseBlock {
-  type: "budget";
-  amount: number;
-  category: string;
-  currency: string;
-}
-interface LocationBlock extends BaseBlock {
-  type: "location";
-  name: string;
-  lat: number;
-  lng: number;
-}
-type Block = TextBlock | BudgetBlock | LocationBlock;
 interface IDay {
   date: Date;
   trip: mongoose.ObjectId;
