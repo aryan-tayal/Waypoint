@@ -47,6 +47,11 @@ const Day = ({ number }: DayProps) => {
         break;
     }
   };
+  const handleDelete = (id: string) => {
+    setBlocks((prev) =>
+      prev.filter((b) => b.clientId !== id).map((b, i) => ({ ...b, order: i })),
+    );
+  };
   return (
     <div>
       <h2>Day #{number}</h2>
@@ -58,11 +63,26 @@ const Day = ({ number }: DayProps) => {
       {blocks.map((block) => {
         switch (block.type) {
           case "text":
-            return <TextBlock key={block.clientId} />;
+            return (
+              <TextBlock
+                key={block.clientId}
+                handleDelete={() => handleDelete(block.clientId)}
+              />
+            );
           case "location":
-            return <LocationBlock key={block.clientId} />;
+            return (
+              <LocationBlock
+                key={block.clientId}
+                handleDelete={() => handleDelete(block.clientId)}
+              />
+            );
           case "budget":
-            return <BudgetBlock key={block.clientId} />;
+            return (
+              <BudgetBlock
+                key={block.clientId}
+                handleDelete={() => handleDelete(block.clientId)}
+              />
+            );
         }
       })}
     </div>

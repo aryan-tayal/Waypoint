@@ -1,4 +1,10 @@
-const LocationBlock = () => {
+"use client";
+
+interface LocationBlockProps {
+  handleDelete(): void;
+}
+
+const LocationBlock = ({ handleDelete }: LocationBlockProps) => {
   return (
     <div>
       <h3>Location Block</h3>
@@ -13,6 +19,9 @@ const LocationBlock = () => {
       <div>
         <label htmlFor="lat">Longitude</label>
         <input type="number" id="long" />
+      </div>
+      <div>
+        <button onClick={() => handleDelete()}>Delete</button>
       </div>
     </div>
   );

@@ -1,4 +1,10 @@
-const BudgetBlock = () => {
+"use client";
+
+interface BudgetBlockProps {
+  handleDelete(): void;
+}
+
+const BudgetBlock = ({ handleDelete }: BudgetBlockProps) => {
   return (
     <div>
       <h3>Budget</h3>
@@ -13,6 +19,9 @@ const BudgetBlock = () => {
       <div>
         <label htmlFor="currency">Currency</label>
         <input type="text" id="currency" />
+      </div>
+      <div>
+        <button onClick={() => handleDelete()}>Delete</button>
       </div>
     </div>
   );
