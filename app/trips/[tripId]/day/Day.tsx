@@ -28,8 +28,8 @@ const Day = ({ number }: DayProps) => {
             ...newBlock,
             type,
             name: "",
-            lat: NaN,
-            lng: NaN,
+            lat: 0,
+            lng: 0,
           },
         ]);
         break;
@@ -52,6 +52,16 @@ const Day = ({ number }: DayProps) => {
       prev.filter((b) => b.clientId !== id).map((b, i) => ({ ...b, order: i })),
     );
   };
+  const handleBlockChange = <T extends Block>(
+    id: string,
+    changes: Partial<T>,
+  ) => {
+    setBlocks((prev) =>
+      prev.map((block) =>
+        block.clientId === id ? { ...block, ...changes } : block,
+      ),
+    );
+  };
   return (
     <div>
       <h2>Day #{number}</h2>
@@ -66,21 +76,27 @@ const Day = ({ number }: DayProps) => {
             return (
               <TextBlock
                 key={block.clientId}
+                {...block}
                 handleDelete={() => handleDelete(block.clientId)}
+                handleChange={handleBlockChange}
               />
             );
           case "location":
             return (
               <LocationBlock
                 key={block.clientId}
+                {...block}
                 handleDelete={() => handleDelete(block.clientId)}
+                handleChange={handleBlockChange}
               />
             );
           case "budget":
             return (
               <BudgetBlock
                 key={block.clientId}
+                {...block}
                 handleDelete={() => handleDelete(block.clientId)}
+                handleChange={handleBlockChange}
               />
             );
         }
