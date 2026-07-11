@@ -6,6 +6,7 @@ interface IDay {
   trip: mongoose.ObjectId;
   blocks: Block[];
 }
+
 const BlockSchema = new mongoose.Schema({
   type: {
     type: String,
