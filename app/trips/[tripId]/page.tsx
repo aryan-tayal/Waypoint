@@ -1,5 +1,8 @@
 import { getTrip, deleteTrip } from "@/services/trips/[tripId]";
 import { notFound, redirect } from "next/navigation";
+import LocationBlock from "./Blocks/LocationBlock";
+import TextBlock from "./Blocks/TextBlock";
+import BudgetBlock from "./Blocks/BudgetBlock";
 // Types
 interface TripProps {
   params: Promise<{ tripId: string }>;
@@ -26,6 +29,9 @@ const Trip = async ({ params }: TripProps) => {
         {trip.endDate && ` - ${trip.endDate.toDateString()}`}
       </span>
       <span>{trip.endDate ? "Completed" : "Ongoing"}</span>
+      <LocationBlock />
+      <TextBlock />
+      <BudgetBlock />
       <form action={handleDelete}>
         <button type="submit">Delete Trip</button>
       </form>
