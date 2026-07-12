@@ -2,7 +2,6 @@ import dbConnect from "@/lib/mongodb";
 import "@/models/index";
 import Trip from "@/models/Trip";
 import Day from "@/models/Day";
-import { IDay } from "@/models/Day";
 export const getTrip = async (id: string) => {
   try {
     await dbConnect();
@@ -12,7 +11,6 @@ export const getTrip = async (id: string) => {
       throw new Error("Could not find trip");
     }
     const days = await Day.find({ trip: trip._id }).sort({ date: 1 });
-    console.log({ ...trip, days });
     return {
       trip: {
         id: trip._id.toString(),

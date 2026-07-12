@@ -12,7 +12,6 @@ const Trip = async ({ params }: TripProps) => {
   const { tripId } = await params;
   const { trip, days }: { trip: TripDTO; days: DayDTO[] } =
     await getTrip(tripId);
-  console.log(trip);
   if (!trip) {
     notFound();
   }
@@ -30,7 +29,7 @@ const Trip = async ({ params }: TripProps) => {
         {trip.startDate} {trip.endDate && ` - ${trip.endDate}`}
       </span>
       <span>{trip.endDate ? "Completed" : "Ongoing"}</span>
-      <DayList days={days} />
+      <DayList days={days} tripId={trip.id} />
       <form action={handleDelete}>
         <button type="submit">Delete Trip</button>
       </form>
