@@ -101,6 +101,7 @@ const Day = ({ number }: DayProps) => {
             );
         }
       })}
+      <button>Save Day</button>
     </div>
   );
 };

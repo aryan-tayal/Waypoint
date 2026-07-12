@@ -27,7 +27,9 @@ const Trip = async ({ params }: TripProps) => {
         {trip.endDate && ` - ${trip.endDate.toDateString()}`}
       </span>
       <span>{trip.endDate ? "Completed" : "Ongoing"}</span>
-      <Day number={1} />
+      {trip.days.length
+        ? trip.days.map((day, i) => <Day number={i} key={1} />)
+        : "No days added"}
       <form action={handleDelete}>
         <button type="submit">Delete Trip</button>
       </form>
