@@ -1,9 +1,9 @@
 import mongoose, { Model } from "mongoose";
 import type Block from "@/types/block";
 
-interface IDay {
+export interface IDay {
   date: Date;
-  trip: mongoose.ObjectId;
+  trip: mongoose.Types.ObjectId;
   blocks: Block[];
 }
 

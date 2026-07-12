@@ -6,11 +6,11 @@ import LocationBlock from "../blocks/LocationBlock";
 import BudgetBlock from "../blocks/BudgetBlock";
 import { v4 as uuid } from "uuid";
 
-interface DayProps {
+interface DayEditorProps {
   number: number;
 }
 
-const Day = ({ number }: DayProps) => {
+const DayEditor = ({ number }: DayEditorProps) => {
   const [blocks, setBlocks] = useState<Block[]>([]);
   const handleAddBlock = (type: "text" | "location" | "budget") => {
     const newBlock = {
@@ -106,4 +106,4 @@ const Day = ({ number }: DayProps) => {
   );
 };
 
-export default Day;
+export default DayEditor;

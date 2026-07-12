@@ -1,11 +1,10 @@
 import mongoose, { Model } from "mongoose";
 
-interface ITrip {
+export interface ITrip {
   isPublic: boolean;
   title: string;
   startDate: Date;
   endDate: Date;
-  days: mongoose.ObjectId[];
 }
 
 const TripSchema = new mongoose.Schema({
@@ -23,7 +22,6 @@ const TripSchema = new mongoose.Schema({
   endDate: {
     type: Date,
   },
-  days: [{ type: mongoose.Schema.Types.ObjectId, ref: "Day" }],
 });
 
 const Trip: Model<ITrip> =

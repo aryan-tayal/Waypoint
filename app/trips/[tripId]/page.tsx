@@ -1,6 +1,8 @@
 import { getTrip, deleteTrip } from "@/services/trips/[tripId]";
 import { notFound, redirect } from "next/navigation";
-import Day from "./day/Day";
+import DayList from "./day/DayList";
+import type { DayDTO } from "@/types/Day";
+import type { TripDTO } from "@/types/trip";
 // Types
 interface TripProps {
   params: Promise<{ tripId: string }>;
@@ -8,7 +10,9 @@ interface TripProps {
 // Component
 const Trip = async ({ params }: TripProps) => {
   const { tripId } = await params;
-  const trip = await getTrip(tripId);
+  const { trip, days }: { trip: TripDTO; days: DayDTO[] } =
+    await getTrip(tripId);
+  console.log(trip);
   if (!trip) {
     notFound();
   }
@@ -20,16 +24,13 @@ const Trip = async ({ params }: TripProps) => {
   };
   return (
     <div>
-      Trip # {String(trip._id)}
+      Trip # {trip.id}
       <h1>{trip.title}</h1>
       <span>
-        {trip.startDate.toDateString()}{" "}
-        {trip.endDate && ` - ${trip.endDate.toDateString()}`}
+        {trip.startDate} {trip.endDate && ` - ${trip.endDate}`}
       </span>
       <span>{trip.endDate ? "Completed" : "Ongoing"}</span>
-      {trip.days.length
-        ? trip.days.map((day, i) => <Day number={i} key={1} />)
-        : "No days added"}
+      <DayList days={days} />
       <form action={handleDelete}>
         <button type="submit">Delete Trip</button>
       </form>
