@@ -9,9 +9,10 @@ import { v4 as uuid } from "uuid";
 interface DayEditorProps {
   number: number;
   date: string;
+  handleDayDelete(): void;
 }
 
-const DayEditor = ({ number, date }: DayEditorProps) => {
+const DayEditor = ({ number, date, handleDayDelete }: DayEditorProps) => {
   const [blocks, setBlocks] = useState<Block[]>([]);
   const handleAddBlock = (type: "text" | "location" | "budget") => {
     const newBlock = {
@@ -67,11 +68,13 @@ const DayEditor = ({ number, date }: DayEditorProps) => {
     <div>
       <h2>Day #{number}</h2>
       <h3>{date}</h3>
+      <button onClick={handleDayDelete}>Delete Day</button>
       <button onClick={() => handleAddBlock("text")}>Add text block</button>
       <button onClick={() => handleAddBlock("location")}>
         Add location block
       </button>
       <button onClick={() => handleAddBlock("budget")}>Add budget block</button>
+
       {blocks.map((block) => {
         switch (block.type) {
           case "text":

@@ -28,10 +28,20 @@ const DayList = ({ days, tripId }: DayListProps) => {
     const target = e.target as HTMLInputElement;
     setNewDayDate(target.value);
   };
+  const handleDayDelete = (id: string) => {
+    setTripDays((prev) => prev.filter((d) => id !== d.id));
+  };
   return (
     <div>
       {tripDays.length
-        ? tripDays.map((d, i) => <DayEditor key={d.id} number={i + 1} {...d} />)
+        ? tripDays.map((d, i) => (
+            <DayEditor
+              key={d.id}
+              number={i + 1}
+              handleDayDelete={() => handleDayDelete(d.id)}
+              {...d}
+            />
+          ))
         : "No days added"}
       <form onSubmit={handleAddDay}>
         <label htmlFor="newDayDate">Date for New Day</label>
