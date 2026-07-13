@@ -6,7 +6,6 @@ export const getTrip = async (id: string) => {
   try {
     await dbConnect();
     const trip = await Trip.findById(id).lean();
-
     if (!trip) {
       throw new Error("Could not find trip");
     }

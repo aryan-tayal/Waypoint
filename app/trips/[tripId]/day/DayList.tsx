@@ -1,5 +1,5 @@
 "use client";
-import { createDays } from "@/actions/day";
+import { changeDays } from "@/actions/day";
 import DayEditor from "./DayEditor";
 import type { DayDTO } from "@/types/Day";
 import { useState } from "react";
@@ -46,9 +46,8 @@ const DayList = ({ days, tripId }: DayListProps) => {
     );
   };
   const addDaysToDb = async (e: React.SubmitEvent) => {
-    console.log(tripDays);
     e.preventDefault();
-    await createDays(tripDays);
+    await changeDays(tripDays);
   };
   return (
     <div>

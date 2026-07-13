@@ -118,7 +118,6 @@ const DayEditor = ({
             );
         }
       })}
-      <button>Save Day</button>
     </div>
   );
 };
