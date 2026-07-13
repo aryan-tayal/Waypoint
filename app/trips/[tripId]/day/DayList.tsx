@@ -55,12 +55,13 @@ const DayList = ({ days, tripId }: DayListProps) => {
       {tripDays.length
         ? tripDays.map((d, i) => (
             <DayEditor
+              {...d}
               key={d.id}
               number={i + 1}
               dayId={d.id}
               handleDayDelete={() => handleDayDelete(d.id)}
               handleBlockChange={handleBlockChange}
-              {...d}
+              blocks={d.blocks.map((b) => ({ ...b, clientId: uuid() }))}
             />
           ))
         : "No days added"}

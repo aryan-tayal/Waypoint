@@ -1,5 +1,4 @@
 "use client";
-import { useState } from "react";
 import type Block from "@/types/block";
 import TextBlock from "../blocks/TextBlock";
 import LocationBlock from "../blocks/LocationBlock";
@@ -30,7 +29,6 @@ const DayEditor = ({
     };
     switch (type) {
       case "text":
-        // handleBlockChange((prev) => [...prev, { ...newBlock, type, content: "" }]);
         handleBlockChange(dayId, [
           ...blocks,
           { ...newBlock, type, content: "" },

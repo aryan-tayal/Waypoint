@@ -5,12 +5,12 @@ import Day from "@/models/Day";
 export const getTrip = async (id: string) => {
   try {
     await dbConnect();
-    const trip = await Trip.findById(id);
+    const trip = await Trip.findById(id).lean();
 
     if (!trip) {
       throw new Error("Could not find trip");
     }
-    const days = await Day.find({ trip: trip._id }).sort({ date: 1 });
+    const days = await Day.find({ trip: trip._id }).sort({ date: 1 }).lean();
     return {
       trip: {
         id: trip._id.toString(),

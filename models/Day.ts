@@ -7,33 +7,48 @@ export interface IDay {
   blocks: Block[];
 }
 
-const TextBlockSchema = new mongoose.Schema({
-  content: {
-    type: String,
-    required: true,
+const TextBlockSchema = new mongoose.Schema(
+  {
+    content: {
+      type: String,
+      required: true,
+    },
   },
-});
+  {
+    _id: false,
+  },
+);
 
-const BudgetBlockSchema = new mongoose.Schema({
-  category: {
-    type: String,
-    required: true,
+const BudgetBlockSchema = new mongoose.Schema(
+  {
+    category: {
+      type: String,
+      required: true,
+    },
+    amount: {
+      type: Number,
+      required: true,
+    },
+    currency: {
+      type: String,
+      required: true,
+    },
   },
-  amount: {
-    type: Number,
-    required: true,
+  {
+    _id: false,
   },
-  currency: {
-    type: String,
-    required: true,
-  },
-});
+);
 
-const LocationBlockSchema = new mongoose.Schema({
-  name: { type: String, required: true },
-  lat: { type: Number, required: true },
-  lng: { type: Number, required: true },
-});
+const LocationBlockSchema = new mongoose.Schema(
+  {
+    name: { type: String, required: true },
+    lat: { type: Number, required: true },
+    lng: { type: Number, required: true },
+  },
+  {
+    _id: false,
+  },
+);
 const BlockSchema = new mongoose.Schema(
   {
     order: {

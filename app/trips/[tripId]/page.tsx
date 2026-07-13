@@ -3,6 +3,7 @@ import { notFound, redirect } from "next/navigation";
 import DayList from "./day/DayList";
 import type { DayDTO } from "@/types/Day";
 import type { TripDTO } from "@/types/trip";
+import DayEditor from "./day/DayEditor";
 // Types
 interface TripProps {
   params: Promise<{ tripId: string }>;
