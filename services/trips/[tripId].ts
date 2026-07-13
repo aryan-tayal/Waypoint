@@ -20,7 +20,7 @@ export const getTrip = async (id: string) => {
       },
       days: days.map((day) => ({
         id: day._id.toString(),
-        date: day.date.toISOString(),
+        date: day.date.toDateString(),
         trip: day.trip.toString(),
         blocks: day.blocks,
       })),
