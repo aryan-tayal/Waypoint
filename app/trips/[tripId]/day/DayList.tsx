@@ -42,6 +42,19 @@ const DayList = ({ days, tripStartDate, tripId }: DayListProps) => {
   const handleDayDelete = (id: string) => {
     setTripDays((prev) => prev.filter((d) => id !== d.id));
   };
+  const handleDayDuplicate = (id: string) => {
+    setTripDays((prev) => {
+      const index = prev.findIndex((d) => d.id === id);
+      if (index === -1) return prev;
+      const original = prev[index];
+      const duplicate: DayDTO = {
+        ...structuredClone(original),
+        id: uuid(),
+      };
+
+      return [...prev.slice(0, index + 1), duplicate, ...prev.slice(index + 1)];
+    });
+  };
   const handleBlockChange = (id: string, newBlocks: Block[]) => {
     setTripDays((prev) =>
       prev.map((d) => {
@@ -68,6 +81,7 @@ const DayList = ({ days, tripStartDate, tripId }: DayListProps) => {
               dayId={d.id}
               handleDayDelete={() => handleDayDelete(d.id)}
               handleBlockChange={handleBlockChange}
+              handleDuplicate={handleDayDuplicate}
               blocks={d.blocks}
             />
           ))
