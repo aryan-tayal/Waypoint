@@ -1,8 +1,10 @@
 "use client";
+import { createDays } from "@/actions/day";
 import DayEditor from "./DayEditor";
 import type { DayDTO } from "@/types/Day";
 import { useState } from "react";
 import { v4 as uuid } from "uuid";
+import Block from "@/types/block";
 interface DayListProps {
   days: DayDTO[];
   tripId: string;
@@ -24,12 +26,29 @@ const DayList = ({ days, tripId }: DayListProps) => {
       },
     ]);
   };
+
   const handleDateChange = (e: React.ChangeEvent) => {
     const target = e.target as HTMLInputElement;
     setNewDayDate(target.value);
   };
   const handleDayDelete = (id: string) => {
     setTripDays((prev) => prev.filter((d) => id !== d.id));
+  };
+  const handleBlockChange = (id: string, newBlocks: Block[]) => {
+    setTripDays((prev) =>
+      prev.map((d) => {
+        if (d.id === id) {
+          return { ...d, blocks: newBlocks };
+        } else {
+          return d;
+        }
+      }),
+    );
+  };
+  const addDaysToDb = async (e: React.SubmitEvent) => {
+    console.log(tripDays);
+    e.preventDefault();
+    await createDays(tripDays);
   };
   return (
     <div>
@@ -38,7 +57,9 @@ const DayList = ({ days, tripId }: DayListProps) => {
             <DayEditor
               key={d.id}
               number={i + 1}
+              dayId={d.id}
               handleDayDelete={() => handleDayDelete(d.id)}
+              handleBlockChange={handleBlockChange}
               {...d}
             />
           ))
@@ -52,6 +73,9 @@ const DayList = ({ days, tripId }: DayListProps) => {
           onChange={handleDateChange}
         />
         <button>Add Day</button>
+      </form>
+      <form onSubmit={addDaysToDb}>
+        <button>Save Trip</button>
       </form>
     </div>
   );

@@ -9,11 +9,20 @@ import { v4 as uuid } from "uuid";
 interface DayEditorProps {
   number: number;
   date: string;
+  dayId: string;
+  blocks: Block[];
   handleDayDelete(): void;
+  handleBlockChange(id: string, blocks: Block[]): void;
 }
 
-const DayEditor = ({ number, date, handleDayDelete }: DayEditorProps) => {
-  const [blocks, setBlocks] = useState<Block[]>([]);
+const DayEditor = ({
+  number,
+  date,
+  blocks,
+  dayId,
+  handleDayDelete,
+  handleBlockChange,
+}: DayEditorProps) => {
   const handleAddBlock = (type: "text" | "location" | "budget") => {
     const newBlock = {
       clientId: uuid(),
@@ -21,11 +30,15 @@ const DayEditor = ({ number, date, handleDayDelete }: DayEditorProps) => {
     };
     switch (type) {
       case "text":
-        setBlocks((prev) => [...prev, { ...newBlock, type, content: "" }]);
+        // handleBlockChange((prev) => [...prev, { ...newBlock, type, content: "" }]);
+        handleBlockChange(dayId, [
+          ...blocks,
+          { ...newBlock, type, content: "" },
+        ]);
         break;
       case "location":
-        setBlocks((prev) => [
-          ...prev,
+        handleBlockChange(dayId, [
+          ...blocks,
           {
             ...newBlock,
             type,
@@ -36,8 +49,8 @@ const DayEditor = ({ number, date, handleDayDelete }: DayEditorProps) => {
         ]);
         break;
       case "budget":
-        setBlocks((prev) => [
-          ...prev,
+        handleBlockChange(dayId, [
+          ...blocks,
           {
             ...newBlock,
             type,
@@ -50,16 +63,17 @@ const DayEditor = ({ number, date, handleDayDelete }: DayEditorProps) => {
     }
   };
   const handleDelete = (id: string) => {
-    setBlocks((prev) =>
-      prev.filter((b) => b.clientId !== id).map((b, i) => ({ ...b, order: i })),
+    handleBlockChange(
+      dayId,
+      blocks
+        .filter((b) => b.clientId !== id)
+        .map((b, i) => ({ ...b, order: i })),
     );
   };
-  const handleBlockChange = <T extends Block>(
-    id: string,
-    changes: Partial<T>,
-  ) => {
-    setBlocks((prev) =>
-      prev.map((block) =>
+  const onBlockChange = <T extends Block>(id: string, changes: Partial<T>) => {
+    handleBlockChange(
+      dayId,
+      blocks.map((block) =>
         block.clientId === id ? { ...block, ...changes } : block,
       ),
     );
@@ -83,7 +97,7 @@ const DayEditor = ({ number, date, handleDayDelete }: DayEditorProps) => {
                 key={block.clientId}
                 {...block}
                 handleDelete={() => handleDelete(block.clientId)}
-                handleChange={handleBlockChange}
+                handleChange={onBlockChange}
               />
             );
           case "location":
@@ -92,7 +106,7 @@ const DayEditor = ({ number, date, handleDayDelete }: DayEditorProps) => {
                 key={block.clientId}
                 {...block}
                 handleDelete={() => handleDelete(block.clientId)}
-                handleChange={handleBlockChange}
+                handleChange={onBlockChange}
               />
             );
           case "budget":
@@ -101,7 +115,7 @@ const DayEditor = ({ number, date, handleDayDelete }: DayEditorProps) => {
                 key={block.clientId}
                 {...block}
                 handleDelete={() => handleDelete(block.clientId)}
-                handleChange={handleBlockChange}
+                handleChange={onBlockChange}
               />
             );
         }
