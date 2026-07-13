@@ -7,21 +7,49 @@ export interface IDay {
   blocks: Block[];
 }
 
-const BlockSchema = new mongoose.Schema({
-  type: {
+const TextBlockSchema = new mongoose.Schema({
+  content: {
     type: String,
-    required: true,
-    enum: ["text", "budget", "location"],
-  },
-  order: {
-    type: Number,
-    required: true,
-  },
-  data: {
-    type: mongoose.Schema.Types.Mixed,
     required: true,
   },
 });
+
+const BudgetBlockSchema = new mongoose.Schema({
+  category: {
+    type: String,
+    required: true,
+  },
+  amount: {
+    type: Number,
+    required: true,
+  },
+  currency: {
+    type: String,
+    required: true,
+  },
+});
+
+const LocationBlockSchema = new mongoose.Schema({
+  name: { type: String, required: true },
+  lat: { type: Number, required: true },
+  lng: { type: Number, required: true },
+});
+const BlockSchema = new mongoose.Schema(
+  {
+    order: {
+      type: Number,
+      required: true,
+    },
+    type: {
+      type: String,
+      required: true,
+    },
+  },
+  {
+    discriminatorKey: "type",
+    _id: false,
+  },
+);
 
 const DaySchema = new mongoose.Schema({
   date: {
@@ -34,5 +62,13 @@ const DaySchema = new mongoose.Schema({
 
 const Day: Model<IDay> =
   mongoose.models.Day || mongoose.model<IDay>("Day", DaySchema);
+
+const blocksPath = DaySchema.path(
+  "blocks",
+) as mongoose.Schema.Types.DocumentArray;
+
+blocksPath.discriminator("text", TextBlockSchema);
+blocksPath.discriminator("budget", BudgetBlockSchema);
+blocksPath.discriminator("location", LocationBlockSchema);
 
 export default Day;
