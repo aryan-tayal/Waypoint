@@ -75,9 +75,6 @@ const DaySchema = new mongoose.Schema({
   trip: { type: mongoose.Schema.Types.ObjectId, ref: "Trip", required: true },
 });
 
-const Day: Model<IDay> =
-  mongoose.models.Day || mongoose.model<IDay>("Day", DaySchema);
-
 const blocksPath = DaySchema.path(
   "blocks",
 ) as mongoose.Schema.Types.DocumentArray;
@@ -85,5 +82,8 @@ const blocksPath = DaySchema.path(
 blocksPath.discriminator("text", TextBlockSchema);
 blocksPath.discriminator("budget", BudgetBlockSchema);
 blocksPath.discriminator("location", LocationBlockSchema);
+
+const Day: Model<IDay> =
+  mongoose.models.Day || mongoose.model<IDay>("Day", DaySchema);
 
 export default Day;

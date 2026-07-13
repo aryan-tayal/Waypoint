@@ -10,7 +10,12 @@ interface DayListProps {
   tripId: string;
 }
 const DayList = ({ days, tripId }: DayListProps) => {
-  const [tripDays, setTripDays] = useState(days);
+  const [tripDays, setTripDays] = useState(
+    days.map((day) => ({
+      ...day,
+      blocks: day.blocks.map((b) => ({ ...b, clientId: uuid() })),
+    })),
+  );
   const [newDayDate, setNewDayDate] = useState(
     new Date().toISOString().split("T")[0],
   );
@@ -60,7 +65,7 @@ const DayList = ({ days, tripId }: DayListProps) => {
               dayId={d.id}
               handleDayDelete={() => handleDayDelete(d.id)}
               handleBlockChange={handleBlockChange}
-              blocks={d.blocks.map((b) => ({ ...b, clientId: uuid() }))}
+              blocks={d.blocks}
             />
           ))
         : "No days added"}
