@@ -8,24 +8,27 @@ import Block from "@/types/block";
 interface DayListProps {
   days: DayDTO[];
   tripId: string;
+  tripStartDate: string;
 }
-const DayList = ({ days, tripId }: DayListProps) => {
+const DayList = ({ days, tripStartDate, tripId }: DayListProps) => {
   const [tripDays, setTripDays] = useState(
     days.map((day) => ({
       ...day,
       blocks: day.blocks.map((b) => ({ ...b, clientId: uuid() })),
     })),
   );
+  const date = new Date(tripStartDate);
   const [newDayDate, setNewDayDate] = useState(
-    new Date().toISOString().split("T")[0],
+    `${date.getFullYear()}-${date.getMonth() < 10 ? "0" : ""}${date.getMonth()}-${date.getDate()}`,
   );
   const handleAddDay = (e: React.SubmitEvent) => {
     e.preventDefault();
+
     setTripDays((prev) => [
       ...prev,
       {
         id: uuid(),
-        date: new Date(newDayDate).toDateString(),
+        date: newDayDate,
         blocks: [],
         trip: tripId,
       },
