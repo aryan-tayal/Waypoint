@@ -12,6 +12,7 @@ interface DayEditorProps {
   blocks: Block[];
   handleDayDelete(): void;
   handleBlockChange(id: string, blocks: Block[]): void;
+  handleDayDateChange(e: React.ChangeEvent, id: string): void;
   handleDuplicate(id: string): void;
 }
 
@@ -22,8 +23,11 @@ const DayEditor = ({
   dayId,
   handleDayDelete,
   handleDuplicate,
+  handleDayDateChange,
   handleBlockChange,
 }: DayEditorProps) => {
+  const dateInputValue = `${new Date(date).getFullYear()}-${new Date(date).getMonth() + 1 < 10 ? "0" : ""}${new Date(date).getMonth() + 1}-${new Date(date).getDate() < 10 ? "0" : ""}${new Date(date).getDate()}`;
+  console.log(dateInputValue);
   const handleAddBlock = (type: "text" | "location" | "budget") => {
     const newBlock = {
       clientId: uuid(),
@@ -82,6 +86,15 @@ const DayEditor = ({
     <div>
       <h2>Day #{number}</h2>
       <h3>{date}</h3>
+      <div>
+        <label htmlFor="dateChange">Change Date</label>
+        <input
+          type="date"
+          id="dateChange"
+          value={dateInputValue}
+          onChange={(e) => handleDayDateChange(e, dayId)}
+        />
+      </div>
       <button onClick={() => handleDuplicate(dayId)}>Duplicate Day</button>
       <button onClick={handleDayDelete}>Delete Day</button>
       <button onClick={() => handleAddBlock("text")}>Add text block</button>

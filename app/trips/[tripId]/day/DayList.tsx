@@ -19,7 +19,7 @@ const DayList = ({ days, tripStartDate, tripId }: DayListProps) => {
   );
   const date = new Date(tripStartDate);
   const [newDayDate, setNewDayDate] = useState(
-    `${date.getFullYear()}-${date.getMonth() < 10 ? "0" : ""}${date.getMonth()}-${date.getDate()}`,
+    `${date.getFullYear()}-${date.getMonth() < 10 ? "0" : ""}${date.getMonth() + 1}-${date.getDate() + 1 < 10 ? "0" : ""}${date.getDate()}`,
   );
   const handleAddDay = (e: React.SubmitEvent) => {
     e.preventDefault();
@@ -38,6 +38,15 @@ const DayList = ({ days, tripStartDate, tripId }: DayListProps) => {
   const handleDateChange = (e: React.ChangeEvent) => {
     const target = e.target as HTMLInputElement;
     setNewDayDate(target.value);
+  };
+  const handleDayDateChange = (e: React.ChangeEvent, id: string) => {
+    const target = e.target as HTMLInputElement;
+    console.log(new Date(target.value).toDateString());
+    setTripDays((prev) =>
+      prev.map((d) =>
+        d.id === id ? { ...d, date: new Date(target.value).toDateString() } : d,
+      ),
+    );
   };
   const handleDayDelete = (id: string) => {
     setTripDays((prev) => prev.filter((d) => id !== d.id));
@@ -82,6 +91,7 @@ const DayList = ({ days, tripStartDate, tripId }: DayListProps) => {
               handleDayDelete={() => handleDayDelete(d.id)}
               handleBlockChange={handleBlockChange}
               handleDuplicate={handleDayDuplicate}
+              handleDayDateChange={handleDayDateChange}
               blocks={d.blocks}
             />
           ))
