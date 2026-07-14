@@ -2,16 +2,20 @@
 import { changeDays } from "@/actions/day";
 import DayEditor from "./DayEditor";
 import type { DayDTO } from "@/types/Day";
-import { useState } from "react";
+import { useReducer, useState } from "react";
 import { v4 as uuid } from "uuid";
 import Block from "@/types/block";
+import dayReducer from "./DayReducer";
+
 interface DayListProps {
   days: DayDTO[];
   tripId: string;
   tripStartDate: string;
 }
+
 const DayList = ({ days, tripStartDate, tripId }: DayListProps) => {
-  const [tripDays, setTripDays] = useState(
+  const [tripDays, dispatch] = useReducer(
+    dayReducer,
     days.map((day) => ({
       ...day,
       blocks: day.blocks.map((b) => ({ ...b, clientId: uuid() })),
@@ -21,59 +25,24 @@ const DayList = ({ days, tripStartDate, tripId }: DayListProps) => {
   const [newDayDate, setNewDayDate] = useState(
     `${date.getFullYear()}-${date.getMonth() < 10 ? "0" : ""}${date.getMonth() + 1}-${date.getDate() + 1 < 10 ? "0" : ""}${date.getDate()}`,
   );
-  const handleAddDay = (e: React.SubmitEvent) => {
-    e.preventDefault();
-
-    setTripDays((prev) => [
-      ...prev,
-      {
-        id: uuid(),
-        date: newDayDate,
-        blocks: [],
-        trip: tripId,
-      },
-    ]);
-  };
-
   const handleDateChange = (e: React.ChangeEvent) => {
     const target = e.target as HTMLInputElement;
     setNewDayDate(target.value);
   };
-  const handleDayDateChange = (e: React.ChangeEvent, id: string) => {
-    const target = e.target as HTMLInputElement;
-    console.log(new Date(target.value).toDateString());
-    setTripDays((prev) =>
-      prev.map((d) =>
-        d.id === id ? { ...d, date: new Date(target.value).toDateString() } : d,
-      ),
-    );
-  };
-  const handleDayDelete = (id: string) => {
-    setTripDays((prev) => prev.filter((d) => id !== d.id));
-  };
-  const handleDayDuplicate = (id: string) => {
-    setTripDays((prev) => {
-      const index = prev.findIndex((d) => d.id === id);
-      if (index === -1) return prev;
-      const original = prev[index];
-      const duplicate: DayDTO = {
-        ...structuredClone(original),
-        id: uuid(),
-      };
-
-      return [...prev.slice(0, index + 1), duplicate, ...prev.slice(index + 1)];
+  const handleAddDay = (e: React.SubmitEvent) => {
+    e.preventDefault();
+    dispatch({
+      type: "add",
+      newDayDate,
+      tripId,
     });
   };
+  const handleDayDateChange = (e: React.ChangeEvent, id: string) => {
+    const target = e.target as HTMLInputElement;
+    dispatch({ type: "date", id, target });
+  };
   const handleBlockChange = (id: string, newBlocks: Block[]) => {
-    setTripDays((prev) =>
-      prev.map((d) => {
-        if (d.id === id) {
-          return { ...d, blocks: newBlocks };
-        } else {
-          return d;
-        }
-      }),
-    );
+    dispatch({ type: "block-change", id, newBlocks });
   };
   const addDaysToDb = async (e: React.SubmitEvent) => {
     e.preventDefault();
@@ -88,9 +57,9 @@ const DayList = ({ days, tripStartDate, tripId }: DayListProps) => {
               key={d.id}
               number={i + 1}
               dayId={d.id}
-              handleDayDelete={() => handleDayDelete(d.id)}
+              handleDayDelete={() => dispatch({ type: "delete", id: d.id })}
               handleBlockChange={handleBlockChange}
-              handleDuplicate={handleDayDuplicate}
+              handleDuplicate={() => dispatch({ type: "duplicate", id: d.id })}
               handleDayDateChange={handleDayDateChange}
               blocks={d.blocks}
             />

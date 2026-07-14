@@ -27,7 +27,6 @@ const DayEditor = ({
   handleBlockChange,
 }: DayEditorProps) => {
   const dateInputValue = `${new Date(date).getFullYear()}-${new Date(date).getMonth() + 1 < 10 ? "0" : ""}${new Date(date).getMonth() + 1}-${new Date(date).getDate() < 10 ? "0" : ""}${new Date(date).getDate()}`;
-  console.log(dateInputValue);
   const handleAddBlock = (type: "text" | "location" | "budget") => {
     const newBlock = {
       clientId: uuid(),
