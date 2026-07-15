@@ -1,7 +1,7 @@
 "use server";
 import dbConnect from "@/lib/mongodb";
 import Day from "@/models/Day";
-import { DayDTO } from "@/types/Day";
+import { DayDTO } from "@/types/day";
 
 export const changeDays = async (data: DayDTO[]) => {
   try {

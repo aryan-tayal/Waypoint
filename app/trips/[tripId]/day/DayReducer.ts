@@ -1,5 +1,5 @@
 import { v4 as uuid } from "uuid";
-import type { DayDTO } from "@/types/Day";
+import type { DayDTO } from "@/types/day";
 import type Block from "@/types/block";
 
 interface BaseReducerAction {
