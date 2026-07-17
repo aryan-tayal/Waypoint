@@ -22,6 +22,7 @@ const TripSchema = new mongoose.Schema({
   endDate: {
     type: Date,
   },
+  owner: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true },
 });
 
 const Trip: Model<ITrip> =

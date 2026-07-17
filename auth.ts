@@ -27,7 +27,6 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
       async authorize(credentials) {
         console.log(credentials);
         if (!credentials?.email || !credentials?.password) {
-          console.log("hi");
           return null;
         }
         const dbClient = await client;
@@ -43,11 +42,9 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
           credentials.password as string,
           user.password,
         );
-        console.log(isValid);
         if (!isValid) {
           return null;
         }
-        console.log("return");
         return {
           id: user._id.toString(),
           name: user.name,
@@ -58,12 +55,10 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
     }),
   ],
   callbacks: {
-    async jwt({ token, user }) {
-      console.log("JWT", { token, user });
+    async jwt({ token }) {
       return token;
     },
-    async session({ session, token, user }) {
-      console.log("SESSION", { session, token, user });
+    async session({ session }) {
       return session;
     },
   },

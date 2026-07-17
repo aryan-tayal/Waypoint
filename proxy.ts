@@ -7,5 +7,5 @@ export const proxy = auth((req) => {
   }
 });
 export const config = {
-  matcher: ["/dashboard/trips/new"],
+  matcher: ["/(dashboard(?:/.*)?$)"],
 };
