@@ -1,6 +1,6 @@
 "use client";
 
-import { logout } from "@/lib/auth";
+import { logout } from "@/actions/auth";
 const LogoutBtn = () => {
   return (
     <div>

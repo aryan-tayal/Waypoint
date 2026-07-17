@@ -1,12 +1,5 @@
-"use server";
-import { signIn, signOut } from "@/auth";
 import { MongoClient, ServerApiVersion } from "mongodb";
-export const login = async () => {
-  await signIn("google", { redirectTo: "/" });
-};
-export const logout = async () => {
-  await signOut({ redirectTo: "/" });
-};
+
 if (!process.env.MONGODB_URI) {
   throw new Error('Invalid/Missing environment variable: "MONGODB_URI"');
 }

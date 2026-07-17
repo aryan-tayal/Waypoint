@@ -1,7 +1,7 @@
 "use client";
 import { changeDays } from "@/actions/day";
 import DayEditor from "./DayEditor";
-import type { DayDTO } from "@/types/Day";
+import type { DayDTO } from "@/types/day";
 import { useReducer, useState } from "react";
 import { v4 as uuid } from "uuid";
 import Block from "@/types/block";
