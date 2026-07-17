@@ -1,4 +1,11 @@
-import mongoose from "mongoose";
+import mongoose, { Model } from "mongoose";
+
+export interface IUser {
+  name: string;
+  email: string;
+  image: string;
+  password: string | null;
+}
 
 const UserSchema = new mongoose.Schema({
   name: { type: String, required: true },
@@ -14,4 +21,6 @@ const UserSchema = new mongoose.Schema({
   },
 });
 
-export default mongoose.models.User || mongoose.model("User", UserSchema);
+const User: Model<IUser> =
+  mongoose.models.User || mongoose.model<IUser>("User", UserSchema);
+export default User;

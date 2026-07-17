@@ -5,6 +5,7 @@ export interface ITrip {
   title: string;
   startDate: Date;
   endDate: Date;
+  owner: mongoose.Types.ObjectId;
 }
 
 const TripSchema = new mongoose.Schema({

@@ -1,6 +1,9 @@
 "use server";
 import dbConnect from "@/lib/mongodb";
 import Trip from "@/models/Trip";
+import mongoose from "mongoose";
+import { auth } from "@/auth";
+import User from "@/models/User";
 
 interface TripFormData {
   title: string;
@@ -17,6 +20,14 @@ function isValidDate(dateString: string) {
 }
 export async function createTrip(data: TripFormData) {
   try {
+    const session = await auth();
+    if (!session || !session.user.email) {
+      throw new Error("User not found.");
+    }
+    const user = await User.findOne({ email: session.user.email });
+    if (!user) {
+      throw new Error("User not found.");
+    }
     await dbConnect();
     if (
       !data.title ||
@@ -26,7 +37,7 @@ export async function createTrip(data: TripFormData) {
     ) {
       throw new Error("Invalid or empty data provided.");
     }
-    const trip = await Trip.create(data);
+    const trip = await Trip.create({ ...data, owner: user._id });
     if (!trip) {
       throw new Error("Error in creating new trip.");
     }
