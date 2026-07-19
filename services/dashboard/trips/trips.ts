@@ -4,6 +4,7 @@ import Trip from "@/models/Trip";
 import User from "@/models/User";
 
 import { auth } from "@/auth";
+import getTrips from "@/services/helpers/getTrips";
 
 export const getAllTrips = async (id: string) => {
   const session = await auth();
@@ -15,12 +16,5 @@ export const getAllTrips = async (id: string) => {
   if (!(user.isPublic || session?.user === user)) {
     throw new Error("You are not authenticated to access this page.");
   }
-  const trips = await Trip.find({ owner: user._id });
-  return trips.map((t) => ({
-    id: t._id.toString(),
-    title: t.title,
-    startDate: t.startDate.toDateString(),
-    endDate: t.endDate.toDateString(),
-    isPublic: t.isPublic,
-  }));
+  return await getTrips(user._id);
 };

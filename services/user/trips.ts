@@ -4,6 +4,7 @@ import User from "@/models/User";
 
 import { auth } from "@/auth";
 import { redirect } from "next/navigation";
+import getTrips from "../helpers/getTrips";
 
 export const getUserTrips = async () => {
   const session = await auth();
@@ -15,12 +16,5 @@ export const getUserTrips = async () => {
   if (!user) {
     throw new Error("User not found.");
   }
-  const trips = await Trip.find({ owner: user._id });
-  return trips.map((t) => ({
-    id: t._id.toString(),
-    title: t.title,
-    startDate: t.startDate.toDateString(),
-    endDate: t.endDate.toDateString(),
-    isPublic: t.isPublic,
-  }));
+  return await getTrips(user._id);
 };
