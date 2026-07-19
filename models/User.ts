@@ -6,6 +6,8 @@ export interface IUser {
   image: string;
   password: string | null;
   isPublic: boolean;
+  followers: mongoose.Types.ObjectId[];
+  following: mongoose.Types.ObjectId[];
 }
 
 const UserSchema = new mongoose.Schema({
@@ -24,6 +26,8 @@ const UserSchema = new mongoose.Schema({
     type: Boolean,
     default: true,
   },
+  followers: [{ type: mongoose.Schema.Types.ObjectId, ref: "User" }],
+  following: [{ type: mongoose.Schema.Types.ObjectId, ref: "User" }],
 });
 
 const User: Model<IUser> =

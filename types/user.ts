@@ -5,4 +5,6 @@ export interface UserDTO {
   image: string;
   password: string | null;
   isPublic: boolean;
+  followers: string[];
+  following: string[];
 }
