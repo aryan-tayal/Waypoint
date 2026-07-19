@@ -1,7 +1,6 @@
 "use server";
 import dbConnect from "@/lib/mongodb";
 import Trip from "@/models/Trip";
-import mongoose from "mongoose";
 import { auth } from "@/auth";
 import User from "@/models/User";
 
