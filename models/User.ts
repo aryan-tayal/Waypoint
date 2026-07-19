@@ -5,6 +5,7 @@ export interface IUser {
   email: string;
   image: string;
   password: string | null;
+  isPublic: boolean;
 }
 
 const UserSchema = new mongoose.Schema({
