@@ -19,6 +19,10 @@ const UserSchema = new mongoose.Schema({
     type: String,
     default: null,
   },
+  isPublic: {
+    type: Boolean,
+    default: true,
+  },
 });
 
 const User: Model<IUser> =
