@@ -1,20 +1,19 @@
 import dbConnect from "@/lib/mongodb";
+
 import Trip from "@/models/Trip";
 import User from "@/models/User";
-import type { TripDTO } from "@/types/trip";
 
 import { auth } from "@/auth";
-import { redirect } from "next/navigation";
 
-export const getAllTrips = async () => {
+export const getAllTrips = async (id: string) => {
   const session = await auth();
-  if (!session) {
-    redirect("/auth/login");
-  }
   await dbConnect();
-  const user = await User.findOne({ email: session.user.email }).lean();
+  const user = await User.findById(id);
   if (!user) {
-    throw new Error("User not found.");
+    throw new Error("User not found!");
+  }
+  if (!(user.isPublic || session?.user === user)) {
+    throw new Error("You are not authenticated to access this page.");
   }
   const trips = await Trip.find({ owner: user._id });
   return trips.map((t) => ({
