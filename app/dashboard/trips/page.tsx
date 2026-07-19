@@ -1,8 +1,9 @@
-import { getAllTrips } from "@/services/dashboard/trips";
+import { getAllTrips } from "@/services/dashboard/trips/trips";
+import type { TripDTO } from "@/types/trip";
 import Link from "next/link";
 
 const Trips = async () => {
-  const trips = await getAllTrips();
+  const trips: TripDTO[] = await getAllTrips();
   return (
     <div>
       All Trips <Link href="/dashboard/trips/new">New Trip</Link>
@@ -11,8 +12,8 @@ const Trips = async () => {
       ) : (
         <ul>
           {trips.map((t) => (
-            <li key={String(t._id)}>
-              <Link href={`/trips/${t._id}`}>{t.title}</Link>
+            <li key={t.id}>
+              <Link href={`/trips/${t.id}`}>{t.title}</Link>
             </li>
           ))}
         </ul>

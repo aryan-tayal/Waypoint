@@ -2,9 +2,9 @@ import { auth } from "@/auth";
 import User from "@/models/User";
 import Trip from "@/models/Trip";
 import Day from "@/models/Day";
-import { TripDTO } from "@/types/trip";
-import { DayDTO } from "@/types/day";
-import { UserDTO } from "@/types/user";
+import type { TripDTO } from "@/types/trip";
+import type { DayDTO } from "@/types/day";
+import type { UserDTO } from "@/types/user";
 import dbConnect from "@/lib/mongodb";
 
 interface TripData extends TripDTO {
