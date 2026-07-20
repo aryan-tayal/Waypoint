@@ -32,6 +32,8 @@ export const getProfileData = async (email: string) => {
     password: user.password,
     image: user.image,
     isPublic: user.isPublic,
+    followers: user.followers.map((i) => i.toString()),
+    following: user.following.map((i) => i.toString()),
   };
   const trips = (await Trip.find({ owner: user._id })).reverse().slice(0, 7);
   for (const trip of trips) {

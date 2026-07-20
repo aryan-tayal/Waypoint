@@ -1,10 +1,22 @@
 "use client";
-import { addFollower } from "@/actions/user/follow";
-const FollowBtn = ({ id }: { id: string }) => {
-  const handleFollow = () => {
-    addFollower(id);
+import { useEffect, useState } from "react";
+import { toggleFollow } from "@/actions/user/follow";
+const FollowBtn = ({
+  id,
+  currentId,
+  isFollowing,
+}: {
+  id: string;
+  currentId: string;
+  isFollowing: boolean;
+}) => {
+  const [following, setFollowing] = useState(isFollowing);
+  const handleClick = async () => {
+    setFollowing(await toggleFollow(id, currentId));
   };
-  return <button onClick={handleFollow}>Follow</button>;
+  return (
+    <button onClick={handleClick}>{following ? "Unfollow" : "Follow"}</button>
+  );
 };
 
 export default FollowBtn;
