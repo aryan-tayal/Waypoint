@@ -35,6 +35,9 @@ export const register = async ({
     password: hash,
     image: null,
     emailVerified: null,
+    isPublic: true,
+    followers: [],
+    following: [],
   });
   await signIn("credentials", {
     email,

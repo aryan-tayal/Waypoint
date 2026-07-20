@@ -3,7 +3,9 @@ import Google from "next-auth/providers/google";
 import Credentials from "next-auth/providers/credentials";
 import client from "./lib/auth";
 import bcrypt from "bcrypt";
+import User from "./models/User";
 import { MongoDBAdapter } from "@auth/mongodb-adapter";
+import dbConnect from "./lib/mongodb";
 
 export const { handlers, signIn, signOut, auth } = NextAuth({
   adapter: MongoDBAdapter(client),
@@ -34,7 +36,6 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         const user = await db.collection("users").findOne({
           email: credentials.email,
         });
-        console.log(user);
         if (!user || !user.password) {
           return null;
         }
@@ -60,6 +61,17 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
     },
     async session({ session }) {
       return session;
+    },
+  },
+  events: {
+    async createUser({ user }) {
+      await dbConnect();
+      await User.findByIdAndUpdate(user.id, {
+        isPublic: true,
+        password: null,
+        followers: [],
+        following: [],
+      });
     },
   },
   session: {
