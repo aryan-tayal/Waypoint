@@ -7,12 +7,20 @@ const page = async () => {
   return (
     <div>
       <h1>{user!.name} Dashboard</h1>
-      {trips.length
-        ? trips.map((trip) => <TripCardSmall key={trip.id} {...trip} />)
-        : "No trips added"}
-      {followingTrips.length
-        ? trips.map((trip) => <TripCardSmall key={trip.id} {...trip} />)
-        : "No trips from following"}
+      <div>
+        <h2>Your Trips</h2>
+        {trips.length
+          ? trips.map((trip) => <TripCardSmall key={trip.id} {...trip} />)
+          : "No trips added"}
+      </div>
+      <div>
+        <h2>Following Trips</h2>
+        {followingTrips.length
+          ? followingTrips.map((trip) => (
+              <TripCardSmall key={trip.id} {...trip} />
+            ))
+          : "No trips from following"}
+      </div>
     </div>
   );
 };

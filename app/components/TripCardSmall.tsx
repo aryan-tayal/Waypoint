@@ -25,13 +25,15 @@ const TripCardSmall = ({
       <h3>{title}</h3>
       <p>
         <Link href={`/user/${ownerId}`}>
-          <Image
-            src={ownerImage}
-            alt={ownerName}
-            width={30}
-            height={30}
-            loading="lazy"
-          />
+          {ownerImage && (
+            <Image
+              src={ownerImage}
+              alt={ownerName}
+              width={30}
+              height={30}
+              loading="lazy"
+            />
+          )}
           {ownerName}
         </Link>
       </p>

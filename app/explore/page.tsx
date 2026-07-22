@@ -1,20 +1,19 @@
 import { getExploreTrips } from "@/services/explore/explore";
-import Link from "next/link";
+import TripCardLarge from "../components/TripCardLarge";
 
 const Explore = async () => {
   const trips = await getExploreTrips();
+  console.log(trips);
   return (
     <div>
       {!trips || trips.length == 0 ? (
         "No trips found."
       ) : (
-        <ul>
-          {trips.map((t) => (
-            <li key={String(t._id)}>
-              <Link href={`/trips/${t._id}`}>{t.title}</Link>
-            </li>
+        <div>
+          {trips.map((trip) => (
+            <TripCardLarge key={trip.id} {...trip} />
           ))}
-        </ul>
+        </div>
       )}
     </div>
   );
