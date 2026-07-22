@@ -4,7 +4,7 @@ import Link from "next/link";
 interface TripCardProps {
   title: string;
   startDate: string;
-  endDate?: string;
+  endDate: string | null;
   id: string;
   ownerName: string;
   ownerImage: string;
@@ -24,7 +24,7 @@ const TripCardSmall = ({
     <div>
       <h3>{title}</h3>
       <p>
-        {/* <Link href={`/user/${ownerId}`}>
+        <Link href={`/user/${ownerId}`}>
           <Image
             src={ownerImage}
             alt={ownerName}
@@ -33,7 +33,7 @@ const TripCardSmall = ({
             loading="lazy"
           />
           {ownerName}
-        </Link> */}
+        </Link>
       </p>
       <p>
         {startDate}

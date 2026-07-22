@@ -4,7 +4,7 @@ import mongoose from "mongoose";
 
 const getTrips = async (id: mongoose.Types.ObjectId) => {
   await dbConnect();
-  const trips = await Trip.find({ owner: id }).lean();
+  const trips = await Trip.find({ owner: id }).populate("owner").lean();
   return trips.map((t) => ({
     id: t._id.toString(),
     title: t.title,
