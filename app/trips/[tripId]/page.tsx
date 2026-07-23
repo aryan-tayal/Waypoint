@@ -8,13 +8,15 @@ interface TripProps {
 
 const page = async ({ params }: TripProps) => {
   const { tripId } = await params;
-  const { session } = await auth();
+  const session = await auth();
   const trip = await getTrip(tripId);
   console.log(trip);
   return (
     <div>
       Trip #{tripId}
-      <Link href={`/dashboard/trips/${tripId}`}>Edit Trip</Link>
+      {session?.user.id === trip.trip.owner && (
+        <Link href={`/dashboard/trips/${tripId}`}>Edit Trip</Link>
+      )}
     </div>
   );
 };

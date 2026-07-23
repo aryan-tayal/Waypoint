@@ -48,6 +48,7 @@ export const getTrip = async (id: string) => {
           isPublic: trip.isPublic,
           startDate: trip.startDate.toDateString(),
           endDate: trip.endDate?.toDateString() ?? null,
+          owner: trip.owner.toString(),
         },
         days: days.map((day) => ({
           id: day._id.toString(),
