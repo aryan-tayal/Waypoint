@@ -1,16 +1,13 @@
 "use client";
 import { useForm } from "react-hook-form";
+import { profileUpdate } from "@/actions/user/profile";
+import { UserDTO } from "@/types/user";
 
-interface User {
-  id: string;
-  name: string;
-  email: string;
-  image: string;
-  password: string | null;
-  isPublic: boolean;
-}
-
-const ProfileForm = ({ user }: { user: User }) => {
+const ProfileForm = ({
+  user,
+}: {
+  user: Omit<UserDTO, "followers" | "following">;
+}) => {
   const {
     register,
     handleSubmit,
@@ -23,9 +20,12 @@ const ProfileForm = ({ user }: { user: User }) => {
       isPublic: user?.isPublic,
     },
   });
+  const handleProfileUpdate = (data: Partial<UserDTO>) => {
+    profileUpdate(user.id, data);
+  };
   return (
     <div>
-      <form onSubmit={handleSubmit((data) => console.log(data))}>
+      <form onSubmit={handleSubmit(handleProfileUpdate)}>
         <div>
           <label htmlFor="name">Your Name</label>
           <input
@@ -43,6 +43,7 @@ const ProfileForm = ({ user }: { user: User }) => {
             readOnly
           />
         </div>
+        <button>Update Profile</button>
       </form>
     </div>
   );

@@ -1,24 +1,22 @@
 "use server";
 
 import User from "@/models/User";
-import { auth } from "@/auth";
+import { UserDTO } from "@/types/user";
 
-const getUser = async () => {
-  const session = await auth();
-  if (!session || !session.user) {
-    throw new Error("User not found!");
+const profileUpdate = async (id: string, data: Partial<UserDTO>) => {
+  try {
+    const user = await User.findByIdAndUpdate(id, data);
+    if (!user) {
+      throw new Error("User not found!");
+    }
+    return true;
+  } catch (e) {
+    if (e instanceof Error) {
+      throw new Error(e.message);
+    } else {
+      throw e;
+    }
   }
-  const user = await User.findById(session.user.id).lean();
-  if (!user) {
-    throw new Error("User not found!");
-  }
-  return {
-    id: user._id.toString(),
-    name: user.name,
-    email: user.email,
-    image: user.image,
-    password: user.password,
-    isPublic: user.isPublic,
-  };
 };
-export default getUser;
+
+export { profileUpdate };
