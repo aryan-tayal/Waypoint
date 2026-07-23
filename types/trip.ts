@@ -4,4 +4,5 @@ export interface TripDTO {
   isPublic: boolean;
   startDate: string;
   endDate: string | null;
+  owner: string;
 }
