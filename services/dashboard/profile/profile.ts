@@ -7,7 +7,7 @@ const getProfile = async () => {
   if (!session || !session.user) {
     throw new Error("User not found!");
   }
-  dbConnect();
+  await dbConnect();
   const user = await User.findById(session.user.id).lean();
   if (!user) {
     throw new Error("User not found!");

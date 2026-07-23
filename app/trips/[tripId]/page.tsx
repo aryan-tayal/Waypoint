@@ -1,40 +1,5 @@
-import { getTrip, deleteTrip } from "@/services/trips/[tripId]";
-import { notFound, redirect } from "next/navigation";
-import DayList from "./day/DayList";
-import type { DayDTO } from "@/types/day";
-import type { TripDTO } from "@/types/trip";
-// Types
-interface TripProps {
-  params: Promise<{ tripId: string }>;
-}
-// Component
-const Trip = async ({ params }: TripProps) => {
-  const { tripId } = await params;
-  const { trip, days }: { trip: TripDTO; days: DayDTO[] } =
-    await getTrip(tripId);
-  if (!trip) {
-    notFound();
-  }
-  const handleDelete = async () => {
-    "use server";
-    if (await deleteTrip(tripId)) {
-      redirect("/dashboard/trips");
-    }
-  };
-  return (
-    <div>
-      Trip # {trip.id}
-      <h1>{trip.title}</h1>
-      <span>
-        {trip.startDate} {trip.endDate && ` - ${trip.endDate}`}
-      </span>
-      <span>{trip.endDate ? "Completed" : "Ongoing"}</span>
-      <DayList days={days} tripId={trip.id} tripStartDate={trip.startDate} />
-      <form action={handleDelete}>
-        <button type="submit">Delete Trip</button>
-      </form>
-    </div>
-  );
+const page = () => {
+  return <div>page</div>;
 };
 
-export default Trip;
+export default page;
