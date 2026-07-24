@@ -1,6 +1,6 @@
 import getDashboardData from "@/services/dashboard/dashboard";
-import Link from "next/link";
 import TripCardSmall from "../components/TripCardSmall";
+import Heatmap from "../components/Heatmap/Heatmap";
 
 const page = async () => {
   const { user, trips, followingTrips } = await getDashboardData();
@@ -21,6 +21,7 @@ const page = async () => {
             ))
           : "No trips from following"}
       </div>
+      <Heatmap />
     </div>
   );
 };

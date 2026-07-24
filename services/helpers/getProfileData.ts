@@ -37,9 +37,11 @@ export const getProfileData = async (email: string) => {
   };
   await dbConnect();
   const user = await User.findOne({ email: email });
+
   if (!user) {
     throw new Error("User not found");
   }
+  console.log(user.createdAt);
   data.user = {
     id: user._id.toString(),
     name: user.name,
