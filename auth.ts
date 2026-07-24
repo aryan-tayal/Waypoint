@@ -72,6 +72,9 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
     async createUser({ user }) {
       await dbConnect();
       await User.findByIdAndUpdate(user.id, {
+        createdAt: new Date(),
+        isActive: true,
+        lastActive: new Date(),
         isPublic: true,
         password: null,
         followers: [],

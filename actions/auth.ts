@@ -38,6 +38,9 @@ export const register = async ({
     isPublic: true,
     followers: [],
     following: [],
+    isActive: true,
+    lastActive: new Date(),
+    createdAt: new Date(),
   });
   await signIn("credentials", {
     email,
