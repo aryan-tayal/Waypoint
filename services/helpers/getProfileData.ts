@@ -10,18 +10,18 @@ import type { ITrip } from "@/models/Trip";
 import mongoose from "mongoose";
 
 import dbConnect from "@/lib/mongodb";
-import { toUserDTO } from "./returnDTO";
+import {
+  toUserDTO,
+  toTripDTO,
+  toPopulatedTripDTO,
+  toDayDTO,
+} from "./returnDTO";
 
 type PopulatedOwner = IUser & {
   _id: mongoose.Types.ObjectId;
 };
 
-type PopulatedTrip = Omit<ITrip, "owner"> & {
-  _id: mongoose.Types.ObjectId;
-  owner: PopulatedOwner;
-};
-
-interface TripData extends TripDTO {
+interface TripData extends Omit<TripDTO, "owner"> {
   days: DayDTO[];
   ownerName: string;
   ownerImage: string;
@@ -46,26 +46,13 @@ export const getProfileData = async (email: string) => {
   const trips = (
     await Trip.find({ owner: user._id })
       .populate<{ owner: PopulatedOwner }>("owner")
-      .lean<PopulatedTrip[]>()
       .limit(6)
   ).reverse();
   for (const trip of trips) {
     const days = await Day.find({ trip: trip._id });
     data.trips.push({
-      id: trip._id.toString(),
-      title: trip.title,
-      isPublic: trip.isPublic,
-      startDate: trip.startDate.toDateString(),
-      endDate: trip.endDate?.toDateString() ?? null,
-      days: days.map((d) => ({
-        id: d._id.toString(),
-        date: d.date.toDateString(),
-        trip: trip._id.toString(),
-        blocks: d.blocks,
-      })),
-      ownerName: trip.owner.name,
-      ownerImage: trip.owner.image,
-      ownerId: trip.owner._id.toString(),
+      ...toPopulatedTripDTO(trip),
+      days: days.map((d) => toDayDTO(d)),
     });
   }
   return data;

@@ -5,10 +5,11 @@ import Day from "@/models/Day";
 import { auth } from "@/auth";
 import User from "@/models/User";
 import { notFound } from "next/navigation";
+import { toDayDTO, toTripDTO } from "../helpers/returnDTO";
 export const getTrip = async (id: string) => {
   try {
     await dbConnect();
-    const trip = await Trip.findById(id).lean();
+    const trip = await Trip.findById(id);
     const session = await auth();
     if (!trip) {
       throw new Error("Could not find trip");
@@ -18,45 +19,19 @@ export const getTrip = async (id: string) => {
       if (!(user && user._id.toString() === trip.owner.toString())) {
         notFound();
       } else {
-        const days = await Day.find({ trip: trip._id })
-          .sort({ date: 1 })
-          .lean();
+        const days = await Day.find({ trip: trip._id }).sort({ date: 1 });
         return {
-          trip: {
-            id: trip._id.toString(),
-            title: trip.title,
-            isPublic: trip.isPublic,
-            startDate: trip.startDate.toDateString(),
-            endDate: trip.endDate?.toDateString() ?? null,
-            owner: trip.owner.toString(),
-          },
-          days: days.map((day) => ({
-            id: day._id.toString(),
-            date: day.date.toDateString(),
-            trip: day.trip.toString(),
-            blocks: day.blocks,
-          })),
+          trip: toTripDTO(trip),
+          days: days.map((day) => toDayDTO(day)),
         };
       }
     } else if (!trip.isPublic && !session?.user.email) {
       notFound();
     } else {
-      const days = await Day.find({ trip: trip._id }).sort({ date: 1 }).lean();
+      const days = await Day.find({ trip: trip._id }).sort({ date: 1 });
       return {
-        trip: {
-          id: trip._id.toString(),
-          title: trip.title,
-          isPublic: trip.isPublic,
-          startDate: trip.startDate.toDateString(),
-          endDate: trip.endDate?.toDateString() ?? null,
-          owner: trip.owner.toString(),
-        },
-        days: days.map((day) => ({
-          id: day._id.toString(),
-          date: day.date.toDateString(),
-          trip: day.trip.toString(),
-          blocks: day.blocks,
-        })),
+        trip: toTripDTO(trip),
+        days: days.map((day) => toDayDTO(day)),
       };
     }
   } catch (e) {
