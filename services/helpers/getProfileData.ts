@@ -3,30 +3,10 @@ import Trip from "@/models/Trip";
 import Day from "@/models/Day";
 
 import type { UserDTO } from "@/types/user";
-import type { TripDTO } from "@/types/trip";
-import type { DayDTO } from "@/types/day";
-import type { IUser } from "@/models/User";
-import type { ITrip } from "@/models/Trip";
-import mongoose from "mongoose";
+import type { TripData, PopulatedOwner } from "@/types/trip";
 
 import dbConnect from "@/lib/mongodb";
-import {
-  toUserDTO,
-  toTripDTO,
-  toPopulatedTripDTO,
-  toDayDTO,
-} from "./returnDTO";
-
-type PopulatedOwner = IUser & {
-  _id: mongoose.Types.ObjectId;
-};
-
-interface TripData extends Omit<TripDTO, "owner"> {
-  days: DayDTO[];
-  ownerName: string;
-  ownerImage: string;
-  ownerId: string;
-}
+import { toUserDTO, toPopulatedTripDTO, toDayDTO } from "./returnDTO";
 
 export const getProfileData = async (email: string) => {
   const data: {

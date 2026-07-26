@@ -1,32 +1,23 @@
 import mongoose from "mongoose";
 
-import { TripDTO } from "@/types/trip";
-import { UserDTO } from "@/types/user";
-import { DayDTO } from "@/types/day";
+import type { TripDTO, PopulatedOwner, TripData } from "@/types/trip";
+import type { UserDTO } from "@/types/user";
+import type { DayDTO } from "@/types/day";
 
 import { HydratedDocument } from "mongoose";
-import { ITrip } from "@/models/Trip";
-import { IDay } from "@/models/Day";
-import { IUser } from "@/models/User";
+
+import type { ITrip } from "@/models/Trip";
+import type { IDay } from "@/models/Day";
+import type { IUser } from "@/models/User";
 
 type TripDocument = HydratedDocument<ITrip>;
 type DayDocument = HydratedDocument<IDay>;
 type UserDocument = HydratedDocument<IUser>;
 
-type PopulatedOwner = IUser & {
-  _id: mongoose.Types.ObjectId;
-};
-
 type PopulatedTrip = Omit<ITrip, "owner"> & {
   _id: mongoose.Types.ObjectId;
   owner: PopulatedOwner;
 };
-
-interface TripData extends Omit<TripDTO, "owner"> {
-  ownerName: string;
-  ownerImage: string;
-  ownerId: string;
-}
 
 export const toTripDTO = (trip: TripDocument): TripDTO => ({
   id: trip._id.toString(),
@@ -36,7 +27,9 @@ export const toTripDTO = (trip: TripDocument): TripDTO => ({
   endDate: trip.endDate?.toDateString() ?? null,
   owner: trip.owner.toString(),
 });
-export const toPopulatedTripDTO = (trip: PopulatedTrip): TripData => ({
+export const toPopulatedTripDTO = (
+  trip: PopulatedTrip,
+): Omit<TripData, "days"> => ({
   id: trip._id.toString(),
   title: trip.title,
   isPublic: trip.isPublic,

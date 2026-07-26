@@ -8,9 +8,7 @@ const getFollowing = async () => {
     redirect("/auth/login");
   }
   dbConnect();
-  const user = await User.find({ email: session.user.email })
-    .populate("following")
-    .lean();
+  const user = await User.findById(session.user.id).populate("following");
   if (!user) {
     throw new Error("User not found");
   }
