@@ -1,3 +1,7 @@
+import { DayDTO } from "./day";
+import mongoose from "mongoose";
+import { IUser } from "@/models";
+
 export interface TripDTO {
   id: string;
   title: string;
@@ -6,3 +10,12 @@ export interface TripDTO {
   endDate: string | null;
   owner: string;
 }
+export interface TripData extends Omit<TripDTO, "owner"> {
+  days: DayDTO[];
+  ownerName: string;
+  ownerImage: string;
+  ownerId: string;
+}
+export type PopulatedOwner = IUser & {
+  _id: mongoose.Types.ObjectId;
+};
