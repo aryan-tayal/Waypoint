@@ -2,19 +2,9 @@ import dbConnect from "@/lib/mongodb";
 import User from "@/models/User";
 import Trip from "@/models/Trip";
 
-import type { IUser } from "@/models/User";
-import type { ITrip } from "@/models/Trip";
+import type { PopulatedOwner } from "@/types/trip";
 
-import mongoose from "mongoose";
-
-type PopulatedOwner = IUser & {
-  _id: mongoose.Types.ObjectId;
-};
-
-type PopulatedTrip = Omit<ITrip, "owner"> & {
-  _id: mongoose.Types.ObjectId;
-  owner: PopulatedOwner;
-};
+import { toPopulatedTripDTO } from "./returnDTO";
 
 const getFollowingTrips = async (id: string, limit?: number) => {
   await dbConnect();
@@ -24,21 +14,11 @@ const getFollowingTrips = async (id: string, limit?: number) => {
     isPublic: true,
   })
     .sort({ createdAt: -1 })
-    .populate<{ owner: PopulatedOwner }>("owner")
-    .lean<PopulatedTrip[]>();
+    .populate<{ owner: PopulatedOwner }>("owner");
   if (limit) {
     query.limit(limit);
   }
   const trips = await query;
-  return trips.map((trip) => ({
-    id: trip._id.toString(),
-    title: trip.title,
-    isPublic: trip.isPublic,
-    startDate: trip.startDate.toDateString(),
-    endDate: trip.endDate?.toDateString() ?? null,
-    ownerName: trip.owner.name,
-    ownerImage: trip.owner.image,
-    ownerId: trip.owner._id.toString(),
-  }));
+  return trips.map((trip) => toPopulatedTripDTO(trip));
 };
 export default getFollowingTrips;
