@@ -1,3 +1,6 @@
+import type { IUser } from "@/models";
+import { HydratedDocument } from "mongoose";
+
 export interface UserDTO {
   id: string;
   name: string;
@@ -12,3 +15,17 @@ export interface UserDTO {
   lastActive: string;
   isActive: boolean;
 }
+export interface PopulatedUserDTO extends Omit<
+  UserDTO,
+  "followers" | "following"
+> {
+  followers: UserDTO[];
+  following: UserDTO[];
+}
+
+export type UserDocument = HydratedDocument<IUser>;
+
+export type UserPopulated = Omit<UserDocument, "followers" | "following"> & {
+  followers: UserDocument[];
+  following: UserDocument[];
+};

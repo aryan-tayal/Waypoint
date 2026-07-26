@@ -1,6 +1,8 @@
 import { auth } from "@/auth";
 import dbConnect from "@/lib/mongodb";
 import User from "@/models/User";
+import { toPopulatedUserDTO } from "@/services/helpers/returnDTO";
+import { UserPopulated } from "@/types/user";
 import { redirect } from "next/navigation";
 const getFollowers = async () => {
   const session = await auth();
@@ -8,10 +10,13 @@ const getFollowers = async () => {
     redirect("/auth/login");
   }
   dbConnect();
-  const user = await User.findById(session.user.id).populate("followers");
+  const user = await User.findById(session.user.id).populate<UserPopulated>([
+    "followers",
+    "following",
+  ]);
   if (!user) {
     throw new Error("User not found");
   }
-  return user;
+  return toPopulatedUserDTO(user);
 };
 export default getFollowers;

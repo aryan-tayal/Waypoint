@@ -1,18 +1,21 @@
 import mongoose from "mongoose";
 
 import type { TripDTO, PopulatedOwner, TripData } from "@/types/trip";
-import type { UserDTO } from "@/types/user";
+import type {
+  PopulatedUserDTO,
+  UserDTO,
+  UserDocument,
+  UserPopulated,
+} from "@/types/user";
 import type { DayDTO } from "@/types/day";
 
 import { HydratedDocument } from "mongoose";
 
 import type { ITrip } from "@/models/Trip";
 import type { IDay } from "@/models/Day";
-import type { IUser } from "@/models/User";
 
 type TripDocument = HydratedDocument<ITrip>;
 type DayDocument = HydratedDocument<IDay>;
-type UserDocument = HydratedDocument<IUser>;
 
 type PopulatedTrip = Omit<ITrip, "owner"> & {
   _id: mongoose.Types.ObjectId;
@@ -49,7 +52,7 @@ export const toDayDTO = (day: DayDocument): DayDTO => ({
 export const toUserDTO = (user: UserDocument): UserDTO => ({
   id: user._id.toString(),
   name: user.name,
-  bio: user.name,
+  bio: user.bio,
   email: user.email,
   image: user.image,
   password: user.password,
@@ -57,6 +60,20 @@ export const toUserDTO = (user: UserDocument): UserDTO => ({
   following: user.following.map((f) => f.toString()),
   isPublic: user.isPublic,
   createdAt: user.createdAt.toDateString(),
-  lastActive: user.createdAt.toISOString(),
+  lastActive: user.lastActive.toISOString(),
+  isActive: user.isActive,
+});
+export const toPopulatedUserDTO = (user: UserPopulated): PopulatedUserDTO => ({
+  id: user._id.toString(),
+  name: user.name,
+  bio: user.bio,
+  email: user.email,
+  image: user.image,
+  password: user.password,
+  followers: user.followers.map((f) => toUserDTO(f)),
+  following: user.following.map((f) => toUserDTO(f)),
+  isPublic: user.isPublic,
+  createdAt: user.createdAt.toDateString(),
+  lastActive: user.lastActive.toISOString(),
   isActive: user.isActive,
 });
