@@ -10,6 +10,7 @@ import type { ITrip } from "@/models/Trip";
 import mongoose from "mongoose";
 
 import dbConnect from "@/lib/mongodb";
+import { toUserDTO } from "./returnDTO";
 
 type PopulatedOwner = IUser & {
   _id: mongoose.Types.ObjectId;
@@ -41,17 +42,7 @@ export const getProfileData = async (email: string) => {
   if (!user) {
     throw new Error("User not found");
   }
-  console.log(user.createdAt);
-  data.user = {
-    id: user._id.toString(),
-    name: user.name,
-    email: user.email,
-    password: user.password,
-    image: user.image,
-    isPublic: user.isPublic,
-    followers: user.followers.map((i) => i.toString()),
-    following: user.following.map((i) => i.toString()),
-  };
+  data.user = toUserDTO(user);
   const trips = (
     await Trip.find({ owner: user._id })
       .populate<{ owner: PopulatedOwner }>("owner")
