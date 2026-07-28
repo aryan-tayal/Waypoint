@@ -2,7 +2,7 @@
 import { changeDays } from "@/actions/day";
 import DayEditor from "./DayEditor";
 import type { DayDTO } from "@/types/day";
-import { useReducer, useState } from "react";
+import { useEffect, useReducer, useState } from "react";
 import { v4 as uuid } from "uuid";
 import Block from "@/types/block";
 import dayReducer from "./DayReducer";
@@ -21,19 +21,18 @@ const DayList = ({ days, tripStartDate, tripId }: DayListProps) => {
       blocks: day.blocks.map((b) => ({ ...b, clientId: uuid() })),
     })),
   );
-  const date = new Date(tripStartDate);
-  const [newDayDate, setNewDayDate] = useState(
-    `${date.getFullYear()}-${date.getMonth() < 10 ? "0" : ""}${date.getMonth() + 1}-${date.getDate() + 1 < 10 ? "0" : ""}${date.getDate()}`,
-  );
+  const convertToDateInput = (date: Date): string =>
+    `${date.getFullYear()}-${date.getMonth() < 10 ? "0" : ""}${date.getMonth() + 1}-${date.getDate() + 1 < 10 ? "0" : ""}${date.getDate()}`;
+  const [newDayDate, setNewDayDate] = useState(new Date(tripStartDate));
   const handleDateChange = (e: React.ChangeEvent) => {
     const target = e.target as HTMLInputElement;
-    setNewDayDate(target.value);
+    setNewDayDate(new Date(target.value));
   };
   const handleAddDay = (e: React.SubmitEvent) => {
     e.preventDefault();
     dispatch({
       type: "add",
-      newDayDate,
+      newDayDate: convertToDateInput(newDayDate),
       tripId,
     });
   };
@@ -48,6 +47,17 @@ const DayList = ({ days, tripStartDate, tripId }: DayListProps) => {
     e.preventDefault();
     await changeDays(tripDays);
   };
+  useEffect(() => {
+    const last = tripDays.at(-1);
+
+    setNewDayDate(
+      last && last.date
+        ? new Date(
+            new Date(last.date).setDate(new Date(last.date).getDate() + 1),
+          )
+        : new Date(tripStartDate),
+    );
+  }, [tripDays]);
   return (
     <div>
       {tripDays.length
@@ -70,7 +80,7 @@ const DayList = ({ days, tripStartDate, tripId }: DayListProps) => {
         <input
           type="date"
           id="newDayDate"
-          value={newDayDate}
+          value={convertToDateInput(newDayDate)}
           onChange={handleDateChange}
         />
         <button>Add Day</button>

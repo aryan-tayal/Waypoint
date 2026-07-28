@@ -18,7 +18,7 @@ const NewTripForm = ({}) => {
   } = useForm<FormData>();
   const handleCreateTrip = async (data: FormData) => {
     const trip = await createTrip(data);
-    redirect(`/trips/${trip?.id}`);
+    redirect(`/dashboard/trips/${trip?.id}`);
   };
   return (
     <form onSubmit={handleSubmit(handleCreateTrip)}>
