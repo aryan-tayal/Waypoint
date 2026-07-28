@@ -21,7 +21,7 @@ const page = async () => {
             ))
           : "No trips from following"}
       </div>
-      <Heatmap createdAt={user!.createdAt} />
+      <Heatmap trips={trips} />
     </div>
   );
 };

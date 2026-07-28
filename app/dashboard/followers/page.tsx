@@ -1,18 +1,18 @@
-import getFollowers from "@/services/dashboard/user-interactions/followers";
+import getInteractions from "@/services/dashboard/user-interactions/interactions";
 import UserCard from "../components/UserCard";
 
 const page = async () => {
-  const followers = await getFollowers();
+  const data = await getInteractions();
   return (
     <div>
       <h1>Followers</h1>
-      {followers.map((f) => (
+      {data.followers.map((f) => (
         <UserCard
           image={f.image}
           name={f.name}
-          id={f._id.toString()}
+          id={f.id}
           visibility={f.isPublic}
-          key={f._id.toString()}
+          key={f.id}
         />
       ))}
     </div>

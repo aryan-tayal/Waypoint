@@ -4,7 +4,7 @@ import User from "@/models/User";
 import { toPopulatedUserDTO } from "@/services/helpers/returnDTO";
 import { UserPopulated } from "@/types/user";
 import { redirect } from "next/navigation";
-const getFollowers = async () => {
+const getInteractions = async () => {
   const session = await auth();
   if (!session || !session.user) {
     redirect("/auth/login");
@@ -19,4 +19,4 @@ const getFollowers = async () => {
   }
   return toPopulatedUserDTO(user);
 };
-export default getFollowers;
+export default getInteractions;
