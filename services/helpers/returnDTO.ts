@@ -42,13 +42,15 @@ export const toPopulatedTripDTO = (
   ownerImage: trip.owner.image,
   ownerId: trip.owner._id.toString(),
 });
-export const toDayDTO = (day: DayDocument): DayDTO => ({
-  id: day._id.toString(),
-  date: day.date.toDateString(),
-  trip: day._id.toString(),
-  blocks: day.blocks,
-});
-
+export const toDayDTO = (day: DayDocument): DayDTO => {
+  const obj = day.toObject();
+  return {
+    id: obj._id.toString(),
+    date: obj.date.toDateString(),
+    trip: obj.trip.toString(),
+    blocks: obj.blocks,
+  };
+};
 export const toUserDTO = (user: UserDocument): UserDTO => ({
   id: user._id.toString(),
   name: user.name,

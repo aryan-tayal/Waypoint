@@ -68,7 +68,14 @@ const DayList = ({
   };
   const addDaysToDb = async (e: React.SubmitEvent) => {
     e.preventDefault();
-    await changeDays(tripDays);
+    const days = tripDays
+      .map((d) => {
+        if (d && d.day) {
+          return d.day;
+        }
+      })
+      .filter((d) => d?.id) as DayDTO[];
+    await changeDays(days);
   };
   return (
     <div>
