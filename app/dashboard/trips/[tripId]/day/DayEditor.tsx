@@ -10,7 +10,7 @@ interface DayEditorProps {
   date: string;
   dayId: string;
   blocks: Block[];
-  handleDayDelete(): void;
+  handleDeleteDay(): void;
   handleBlockChange(id: string, blocks: Block[]): void;
   handleDayDateChange(e: React.ChangeEvent, id: string): void;
   handleDuplicate(id: string): void;
@@ -21,7 +21,7 @@ const DayEditor = ({
   date,
   blocks,
   dayId,
-  handleDayDelete,
+  handleDeleteDay,
   handleDuplicate,
   handleDayDateChange,
   handleBlockChange,
@@ -85,7 +85,7 @@ const DayEditor = ({
     <div>
       <div>
         <button onClick={() => handleDuplicate(dayId)}>Duplicate Day</button>
-        <button onClick={handleDayDelete}>Delete Day Content</button>
+        <button onClick={handleDeleteDay}>Delete Day Content</button>
       </div>
       <button onClick={() => handleAddBlock("text")}>Add text block</button>
       <button onClick={() => handleAddBlock("location")}>

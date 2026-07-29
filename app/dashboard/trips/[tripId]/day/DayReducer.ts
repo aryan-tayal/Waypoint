@@ -12,7 +12,7 @@ interface AddReducerAction extends BaseReducerAction {
 }
 interface DeleteReducerAction extends BaseReducerAction {
   type: "delete";
-  id: string;
+  date: string;
 }
 interface DuplicateReducerAction extends BaseReducerAction {
   type: "duplicate";
@@ -56,8 +56,16 @@ const dayReducer = (days: CalendarItem[], action: DayReducerAction) => {
           : d,
       );
 
-    // case "delete":
-    //   return days.filter((d) => action.id !== d.id);
+    case "delete":
+      return days.map((d) =>
+        d.date.toDateString() === action.date
+          ? {
+              ...d,
+              day: undefined,
+            }
+          : d,
+      );
+
     // case "duplicate":
     //   const index = days.findIndex((d) => d.id === action.id);
     //   if (index === -1) return days;
@@ -82,6 +90,7 @@ const dayReducer = (days: CalendarItem[], action: DayReducerAction) => {
     //     }
     //   });
     default: {
+      console.log(action.type);
       throw new Error("Unknown action type");
     }
   }
