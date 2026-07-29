@@ -18,7 +18,7 @@ const CalenderDay = ({
 }) => {
   return (
     <div>
-      {date.toDateString()}
+      <h2>{date.toDateString()}</h2>
       {day ? (
         <DayEditor
           {...day}

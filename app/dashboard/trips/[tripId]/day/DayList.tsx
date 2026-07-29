@@ -79,6 +79,7 @@ const DayList = ({
   };
   return (
     <div>
+      {tripDays.filter((d) => d.day).length} of {tripDays.length} days filled
       {tripDays.map((d) => (
         <CalenderDay
           date={d.date}
