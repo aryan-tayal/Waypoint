@@ -6,27 +6,18 @@ import BudgetBlock from "../blocks/BudgetBlock";
 import { v4 as uuid } from "uuid";
 
 interface DayEditorProps {
-  number: number;
-  date: string;
   dayId: string;
   blocks: Block[];
   handleDeleteDay(): void;
   handleBlockChange(id: string, blocks: Block[]): void;
-  handleDayDateChange(e: React.ChangeEvent, id: string): void;
-  handleDuplicate(id: string): void;
 }
 
 const DayEditor = ({
-  number,
-  date,
   blocks,
   dayId,
   handleDeleteDay,
-  handleDuplicate,
-  handleDayDateChange,
   handleBlockChange,
 }: DayEditorProps) => {
-  const dateInputValue = `${new Date(date).getFullYear()}-${new Date(date).getMonth() + 1 < 10 ? "0" : ""}${new Date(date).getMonth() + 1}-${new Date(date).getDate() < 10 ? "0" : ""}${new Date(date).getDate()}`;
   const handleAddBlock = (type: "text" | "location" | "budget") => {
     const newBlock = {
       clientId: uuid(),
@@ -84,7 +75,6 @@ const DayEditor = ({
   return (
     <div>
       <div>
-        <button onClick={() => handleDuplicate(dayId)}>Duplicate Day</button>
         <button onClick={handleDeleteDay}>Delete Day Content</button>
       </div>
       <button onClick={() => handleAddBlock("text")}>Add text block</button>

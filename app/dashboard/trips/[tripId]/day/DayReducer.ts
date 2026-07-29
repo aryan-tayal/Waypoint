@@ -55,7 +55,6 @@ const dayReducer = (days: CalendarItem[], action: DayReducerAction) => {
             }
           : d,
       );
-
     case "delete":
       return days.map((d) =>
         d.date.toDateString() === action.date
@@ -65,22 +64,6 @@ const dayReducer = (days: CalendarItem[], action: DayReducerAction) => {
             }
           : d,
       );
-
-    // case "duplicate":
-    //   const index = days.findIndex((d) => d.id === action.id);
-    //   if (index === -1) return days;
-    //   const original = days[index];
-    //   const duplicate: DayDTO = {
-    //     ...structuredClone(original),
-    //     id: uuid(),
-    //   };
-    //   return [...days.slice(0, index + 1), duplicate, ...days.slice(index + 1)];
-    // case "date":
-    //   return days.map((d) =>
-    //     d.id === action.id
-    //       ? { ...d, date: new Date(action.target.value).toDateString() }
-    //       : d,
-    //   );
     case "block-change":
       return days.map((d) => {
         if (d.day && d.day.id === action.id) {
