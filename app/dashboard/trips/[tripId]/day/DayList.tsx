@@ -6,14 +6,40 @@ import { useEffect, useReducer, useState } from "react";
 import { v4 as uuid } from "uuid";
 import Block from "@/types/block";
 import dayReducer from "./DayReducer";
+import CalenderDay from "./CalenderDay";
 
 interface DayListProps {
   days: DayDTO[];
   tripId: string;
   tripStartDate: string;
+  tripEndDate: string | null;
 }
-
-const DayList = ({ days, tripStartDate, tripId }: DayListProps) => {
+interface CalendarItem {
+  date: Date;
+  day: DayDTO | undefined;
+}
+const DayList = ({
+  days,
+  tripStartDate,
+  tripEndDate,
+  tripId,
+}: DayListProps) => {
+  const dayMap = new Map(
+    days.map((day) => [new Date(day.date).toDateString(), day]),
+  );
+  const calendar: CalendarItem[] = [];
+  const start = new Date(tripStartDate);
+  const end = tripEndDate ? new Date(tripEndDate) : new Date();
+  for (
+    let date = new Date(start);
+    date <= end;
+    date.setDate(date.getDate() + 1)
+  ) {
+    calendar.push({
+      date: new Date(date),
+      day: dayMap.get(date.toDateString()),
+    });
+  }
   const [tripDays, dispatch] = useReducer(
     dayReducer,
     days.map((day) => ({
@@ -58,8 +84,12 @@ const DayList = ({ days, tripStartDate, tripId }: DayListProps) => {
         : new Date(tripStartDate),
     );
   }, [tripDays]);
+
   return (
     <div>
+      {calendar.map((d) => (
+        <CalenderDay date={d.date} key={d.date.toDateString()} />
+      ))}
       {tripDays.length
         ? tripDays.map((d, i) => (
             <DayEditor

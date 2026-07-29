@@ -35,7 +35,12 @@ const Trip = async ({ params }: TripProps) => {
         {trip.startDate} {trip.endDate && ` - ${trip.endDate}`}
       </span>
       <span>{trip.endDate ? "Completed" : "Ongoing"}</span>
-      <DayList days={days} tripId={trip.id} tripStartDate={trip.startDate} />
+      <DayList
+        days={days}
+        tripId={trip.id}
+        tripStartDate={trip.startDate}
+        tripEndDate={trip.endDate}
+      />
       <form action={handleDelete}>
         <button type="submit">Delete Trip</button>
       </form>
