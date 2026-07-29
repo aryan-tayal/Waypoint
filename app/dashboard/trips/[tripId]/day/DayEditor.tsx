@@ -83,19 +83,10 @@ const DayEditor = ({
   };
   return (
     <div>
-      <h2>Day #{number}</h2>
-      <h3>{date}</h3>
       <div>
-        <label htmlFor="dateChange">Change Date</label>
-        <input
-          type="date"
-          id="dateChange"
-          value={dateInputValue}
-          onChange={(e) => handleDayDateChange(e, dayId)}
-        />
+        <button onClick={() => handleDuplicate(dayId)}>Duplicate Day</button>
+        <button onClick={handleDayDelete}>Delete Day Content</button>
       </div>
-      <button onClick={() => handleDuplicate(dayId)}>Duplicate Day</button>
-      <button onClick={handleDayDelete}>Delete Day</button>
       <button onClick={() => handleAddBlock("text")}>Add text block</button>
       <button onClick={() => handleAddBlock("location")}>
         Add location block

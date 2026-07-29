@@ -42,10 +42,19 @@ const DayList = ({
   }
   const [tripDays, dispatch] = useReducer(
     dayReducer,
-    days.map((day) => ({
-      ...day,
-      blocks: day.blocks.map((b) => ({ ...b, clientId: uuid() })),
-    })),
+    calendar.map((c) => {
+      if (c.day) {
+        return {
+          date: new Date(c.date),
+          day: {
+            ...c.day,
+            blocks: c.day.blocks.map((b) => ({ ...b, clientId: uuid() })),
+          },
+        };
+      } else {
+        return c;
+      }
+    }),
   );
   const convertToDateInput = (date: Date): string =>
     `${date.getFullYear()}-${date.getMonth() < 10 ? "0" : ""}${date.getMonth() + 1}-${date.getDate() + 1 < 10 ? "0" : ""}${date.getDate()}`;
@@ -54,11 +63,11 @@ const DayList = ({
     const target = e.target as HTMLInputElement;
     setNewDayDate(new Date(target.value));
   };
-  const handleAddDay = (e: React.SubmitEvent) => {
+  const handleAddDay = (e: React.SubmitEvent, date: string) => {
     e.preventDefault();
     dispatch({
       type: "add",
-      newDayDate: convertToDateInput(newDayDate),
+      date,
       tripId,
     });
   };
@@ -87,10 +96,15 @@ const DayList = ({
 
   return (
     <div>
-      {calendar.map((d) => (
-        <CalenderDay date={d.date} key={d.date.toDateString()} />
+      {tripDays.map((d) => (
+        <CalenderDay
+          date={d.date}
+          day={d.day}
+          handleAddDay={handleAddDay}
+          key={d.date.toDateString()}
+        />
       ))}
-      {tripDays.length
+      {/* {tripDays.length
         ? tripDays.map((d, i) => (
             <DayEditor
               {...d}
@@ -104,8 +118,8 @@ const DayList = ({
               blocks={d.blocks}
             />
           ))
-        : "No days added"}
-      <form onSubmit={handleAddDay}>
+        : "No days added"} */}
+      {/* <form onSubmit={handleAddDay}>
         <label htmlFor="newDayDate">Date for New Day</label>
         <input
           type="date"
@@ -114,7 +128,7 @@ const DayList = ({
           onChange={handleDateChange}
         />
         <button>Add Day</button>
-      </form>
+      </form> */}
       <form onSubmit={addDaysToDb}>
         <button>Save Trip</button>
       </form>
