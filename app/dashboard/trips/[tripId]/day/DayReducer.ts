@@ -81,14 +81,14 @@ const dayReducer = (days: CalendarItem[], action: DayReducerAction) => {
     //       ? { ...d, date: new Date(action.target.value).toDateString() }
     //       : d,
     //   );
-    // case "block-change":
-    //   return days.map((d) => {
-    //     if (d.id === action.id) {
-    //       return { ...d, blocks: action.newBlocks };
-    //     } else {
-    //       return d;
-    //     }
-    //   });
+    case "block-change":
+      return days.map((d) => {
+        if (d.day && d.day.id === action.id) {
+          return { ...d, day: { ...d.day, blocks: action.newBlocks } };
+        } else {
+          return d;
+        }
+      });
     default: {
       console.log(action.type);
       throw new Error("Unknown action type");

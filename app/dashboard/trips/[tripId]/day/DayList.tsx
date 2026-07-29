@@ -104,6 +104,7 @@ const DayList = ({
           handleDeleteDay={() =>
             dispatch({ type: "delete", date: d.date.toDateString() })
           }
+          handleBlockChange={handleBlockChange}
           key={d.date.toDateString()}
         />
       ))}
