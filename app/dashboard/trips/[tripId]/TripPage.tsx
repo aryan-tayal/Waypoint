@@ -18,13 +18,9 @@ interface CalendarItem {
 const TripPage = ({
   initialTrip,
   days,
-  //   handleDelete,
-  handleSave,
 }: {
   initialTrip: TripDTO;
   days: DayDTO[];
-  //   handleDelete(): void;
-  handleSave(): void;
 }) => {
   const [trip, setTrip] = useState({ ...initialTrip, days });
   const dayMap = new Map(
@@ -64,9 +60,25 @@ const TripPage = ({
       redirect("/dashboard/trips");
     }
   };
+  const handleTripInfoSave = async () => {
+    await editTrip(trip.id, trip);
+  };
+  const handleSave = async () => {
+    const days = tripDays
+      .map((d) => {
+        if (d && d.day) {
+          return d.day;
+        }
+      })
+      .filter((d) => d?.id) as DayDTO[];
+    await handleTripInfoSave();
+    await changeDays(days);
+    redirect(`/trips/${trip.id}`);
+  };
   const handleTripInfoEdit = (data: Partial<TripDTO>) => {
     setTrip((prev) => ({ ...prev, ...data }));
   };
+
   return (
     <div>
       <TripInfo
@@ -80,6 +92,9 @@ const TripPage = ({
         tripId={trip.id}
         handleSave={handleSave}
       />
+      <form action={handleSave}>
+        <button type="submit">Save Trip</button>
+      </form>
       <form action={handleDelete}>
         <button type="submit">Delete Trip</button>
       </form>

@@ -57,9 +57,6 @@ const DayList = ({ days, dispatch, tripId, handleSave }: DayListProps) => {
           key={d.date.toDateString()}
         />
       ))}
-      <form onSubmit={addDaysToDb}>
-        <button>Save Trip</button>
-      </form>
     </div>
   );
 };
