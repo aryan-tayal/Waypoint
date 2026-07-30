@@ -56,3 +56,16 @@ export const editTrip = async (id: string, data: Partial<TripData>) => {
     throw new Error("Trip not found!");
   }
 };
+export const deleteTrip = async (id: string) => {
+  try {
+    await dbConnect();
+    await Trip.findByIdAndDelete(id);
+    return true;
+  } catch (e) {
+    if (e instanceof Error) {
+      throw new Error(e.message);
+    } else {
+      console.log(e);
+    }
+  }
+};

@@ -1,8 +1,7 @@
 "use client";
 import TripInfo from "./TripInfo";
 import { changeDays } from "@/actions/day";
-import { editTrip } from "@/actions/trips";
-import { deleteTrip } from "@/services/trips/[tripId]";
+import { editTrip, deleteTrip } from "@/actions/trips";
 import { redirect } from "next/navigation";
 import DayList from "./day/DayList";
 import type { DayDTO } from "@/types/day";
@@ -21,7 +20,9 @@ const TripPage = ({
 }) => {
   const [trip, setTrip] = useState({ ...initialTrip, days });
   const handleDelete = async () => {
-    await deleteTrip(trip.id);
+    if (await deleteTrip(trip.id)) {
+      redirect("/dashboard/trips");
+    }
   };
   return (
     <div>

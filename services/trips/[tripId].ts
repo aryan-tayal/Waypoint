@@ -43,16 +43,3 @@ export const getTrip = async (id: string) => {
     }
   }
 };
-export const deleteTrip = async (id: string) => {
-  try {
-    await dbConnect();
-    await Trip.findByIdAndDelete(id);
-    return true;
-  } catch (e) {
-    if (e instanceof Error) {
-      throw new Error(e.message);
-    } else {
-      console.log(e);
-    }
-  }
-};
