@@ -24,9 +24,17 @@ const TripPage = ({
       redirect("/dashboard/trips");
     }
   };
+  const handleTripInfoEdit = (data: Partial<TripDTO>) => {
+    console.log(data);
+    setTrip((prev) => ({ ...prev, ...data }));
+  };
   return (
     <div>
-      <TripInfo {...trip} handleSave={handleSave} />
+      <TripInfo
+        {...trip}
+        handleSave={handleSave}
+        handleTripInfoEdit={handleTripInfoEdit}
+      />
       <DayList
         days={days}
         tripId={trip.id}

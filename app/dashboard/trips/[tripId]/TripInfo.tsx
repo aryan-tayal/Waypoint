@@ -9,6 +9,7 @@ interface TripInfoProps {
   startDate: string;
   endDate: string | null;
   isPublic: boolean;
+  handleTripInfoEdit(data: Partial<TripDTO>): void;
   handleSave(days: DayDTO[], data: Partial<TripDTO>): void;
 }
 const convertToDate = (dateStr: string) => {
@@ -21,60 +22,55 @@ const convertToDate = (dateStr: string) => {
 
 const TripInfo = (props: TripInfoProps) => {
   const [editTripInfo, setEditTripInfo] = useState(false);
-  const [tripInfo, setTripInfo] = useState(props);
   const handleTripEdit = (e: React.SubmitEvent) => {
     e.preventDefault();
-    if (editTripInfo) {
-      props.handleSave([], tripInfo);
-    }
+    // if (editTripInfo) {
+    //   props.handleSave([], tripInfo);
+    // }
     setEditTripInfo((p) => !p);
   };
   const handleStartDateChange = (e: React.ChangeEvent) => {
     const target = e.target as HTMLInputElement;
-    setTripInfo((p) => ({
-      ...p,
+    props.handleTripInfoEdit({
       startDate: new Date(target.value).toDateString(),
-    }));
+    });
   };
   const handleEndDateChange = (e: React.ChangeEvent) => {
     const target = e.target as HTMLInputElement;
-    setTripInfo((p) => ({
-      ...p,
+    props.handleTripInfoEdit({
       endDate: new Date(target.value).toDateString(),
-    }));
+    });
   };
   return (
     <div>
-      Trip # {tripInfo.id}
+      Trip # {props.id}
       {!editTripInfo ? (
         <div>
-          <h1>{tripInfo.title}</h1>
-          <p>{tripInfo.bio}</p>
+          <h1>{props.title}</h1>
+          <p>{props.bio}</p>
           <span>
-            {tripInfo.startDate} {tripInfo.endDate && ` - ${tripInfo.endDate}`}
+            {props.startDate} {props.endDate && ` - ${props.endDate}`}
           </span>
-          <span>{tripInfo.endDate ? "Completed" : "Ongoing"}</span>
+          <span>{props.endDate ? "Completed" : "Ongoing"}</span>
         </div>
       ) : (
         <div>
           <input
             type="text"
-            value={tripInfo.title}
+            value={props.title}
             onChange={(e) =>
-              setTripInfo((p) => ({ ...p, title: e.target.value }))
+              props.handleTripInfoEdit({ title: e.target.value })
             }
           />
           <textarea
-            onChange={(e) =>
-              setTripInfo((p) => ({ ...p, bio: e.target.value }))
-            }
-            value={tripInfo.bio}
+            onChange={(e) => props.handleTripInfoEdit({ bio: e.target.value })}
+            value={props.bio}
           ></textarea>
           <div>
             <label htmlFor="startDate">Start Date</label>
             <input
               type="date"
-              value={convertToDate(tripInfo.startDate)}
+              value={convertToDate(props.startDate)}
               id="startDate"
               onChange={handleStartDateChange}
             />
@@ -83,18 +79,18 @@ const TripInfo = (props: TripInfoProps) => {
             <label htmlFor="endDate">End Date</label>
             <input
               type="date"
-              value={tripInfo.endDate ? convertToDate(tripInfo.endDate) : ""}
+              value={props.endDate ? convertToDate(props.endDate) : ""}
               id="endDate"
               onChange={handleEndDateChange}
             />
           </div>
-          <button onClick={() => setTripInfo((p) => ({ ...p, endDate: null }))}>
+          <button onClick={() => props.handleTripInfoEdit({ endDate: null })}>
             Clear End Date
           </button>
           <span>
-            {tripInfo.startDate} {tripInfo.endDate && ` - ${tripInfo.endDate}`}
+            {props.startDate} {props.endDate && ` - ${props.endDate}`}
           </span>
-          <span>{tripInfo.endDate ? "Completed" : "Ongoing"}</span>
+          <span>{props.endDate ? "Completed" : "Ongoing"}</span>
         </div>
       )}
       <form onSubmit={handleTripEdit}>
