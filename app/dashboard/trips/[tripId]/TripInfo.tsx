@@ -1,4 +1,6 @@
 "use client";
+import type { DayDTO } from "@/types/day";
+import type { TripDTO } from "@/types/trip";
 import { useState } from "react";
 interface TripInfoProps {
   id: string;
@@ -7,11 +9,19 @@ interface TripInfoProps {
   startDate: string;
   endDate: string | null;
   isPublic: boolean;
+  handleSave(days: DayDTO[], data: Partial<TripDTO>): void;
 }
 
 const TripInfo = (props: TripInfoProps) => {
   const [editTripInfo, setEditTripInfo] = useState(false);
   const [tripInfo, setTripInfo] = useState(props);
+  const handleTripEdit = (e: React.SubmitEvent) => {
+    e.preventDefault();
+    if (editTripInfo) {
+      props.handleSave([], tripInfo);
+    }
+    setEditTripInfo((p) => !p);
+  };
   return (
     <div>
       Trip # {tripInfo.id}
@@ -46,9 +56,9 @@ const TripInfo = (props: TripInfoProps) => {
           <span>{tripInfo.endDate ? "Completed" : "Ongoing"}</span>
         </div>
       )}
-      <button onClick={() => setEditTripInfo((p) => !p)}>
-        {!editTripInfo ? "Edit Trip Data" : "Done"}
-      </button>
+      <form onSubmit={handleTripEdit}>
+        <button>{!editTripInfo ? "Edit Trip Data" : "Done"}</button>
+      </form>
     </div>
   );
 };

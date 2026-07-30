@@ -4,7 +4,6 @@ import Day from "@/models/Day";
 import { DayDTO } from "@/types/day";
 
 export const changeDays = async (data: DayDTO[]) => {
-  console.log("hi");
   try {
     await dbConnect();
     if (

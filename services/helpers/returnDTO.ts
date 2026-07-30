@@ -25,6 +25,7 @@ type PopulatedTrip = Omit<ITrip, "owner"> & {
 export const toTripDTO = (trip: TripDocument): TripDTO => ({
   id: trip._id.toString(),
   title: trip.title,
+  bio: trip.bio,
   isPublic: trip.isPublic,
   startDate: trip.startDate.toDateString(),
   endDate: trip.endDate?.toDateString() ?? null,
@@ -35,6 +36,7 @@ export const toPopulatedTripDTO = (
 ): Omit<TripData, "days"> => ({
   id: trip._id.toString(),
   title: trip.title,
+  bio: trip.bio,
   isPublic: trip.isPublic,
   startDate: trip.startDate.toDateString(),
   endDate: trip.endDate?.toDateString() ?? null,

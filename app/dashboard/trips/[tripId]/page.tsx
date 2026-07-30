@@ -32,12 +32,15 @@ const Trip = async ({ params }: TripProps) => {
   };
   const handleSave = async (days: DayDTO[], data: Partial<TripDTO>) => {
     "use server";
-    await changeDays(days);
+    if (days.length) {
+      await changeDays(days);
+    }
+    console.log(data);
     await editTrip(tripId, data);
   };
   return (
     <div>
-      <TripInfo {...trip} />
+      <TripInfo {...trip} handleSave={handleSave} />
       <DayList
         days={days}
         tripId={trip.id}

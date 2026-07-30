@@ -3,6 +3,7 @@ import mongoose, { Model } from "mongoose";
 export interface ITrip {
   isPublic: boolean;
   title: string;
+  bio: string;
   startDate: Date;
   endDate: Date;
   owner: mongoose.Types.ObjectId;
@@ -15,6 +16,9 @@ const TripSchema = new mongoose.Schema({
   title: {
     type: String,
     required: true,
+  },
+  bio: {
+    type: String,
   },
   startDate: {
     type: Date,
