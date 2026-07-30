@@ -6,6 +6,7 @@ import type { TripDTO } from "@/types/trip";
 import { auth } from "@/auth";
 import TripInfo from "./TripInfo";
 import { changeDays } from "@/actions/day";
+import { editTrip } from "@/actions/trips";
 // Types
 interface TripProps {
   params: Promise<{ tripId: string }>;
@@ -29,9 +30,10 @@ const Trip = async ({ params }: TripProps) => {
       redirect("/dashboard/trips");
     }
   };
-  const handleSave = async (days: DayDTO[]) => {
+  const handleSave = async (days: DayDTO[], data: Partial<TripDTO>) => {
     "use server";
     await changeDays(days);
+    await editTrip(tripId, data);
   };
   return (
     <div>

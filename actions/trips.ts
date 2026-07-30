@@ -3,6 +3,7 @@ import dbConnect from "@/lib/mongodb";
 import Trip from "@/models/Trip";
 import { auth } from "@/auth";
 import User from "@/models/User";
+import { TripData } from "@/types/trip";
 
 interface TripFormData {
   title: string;
@@ -49,8 +50,8 @@ export async function createTrip(data: TripFormData) {
     }
   }
 }
-export const handleTripChange = async () => {
-  const trip = await Trip.findById(id);
+export const editTrip = async (id: string, data: Partial<TripData>) => {
+  const trip = await Trip.findByIdAndUpdate(id, { data });
   if (!trip) {
     throw new Error("Trip not found!");
   }

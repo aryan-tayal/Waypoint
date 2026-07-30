@@ -1,6 +1,6 @@
 "use client";
-import { changeDays } from "@/actions/day";
 import type { DayDTO } from "@/types/day";
+import type { TripDTO } from "@/types/trip";
 import { useReducer } from "react";
 import { v4 as uuid } from "uuid";
 import Block from "@/types/block";
@@ -12,7 +12,7 @@ interface DayListProps {
   tripId: string;
   tripStartDate: string;
   tripEndDate: string | null;
-  handleSave(days: DayDTO[]): void;
+  handleSave(days: DayDTO[], data: Partial<TripDTO>): void;
 }
 interface CalendarItem {
   date: Date;
@@ -77,7 +77,7 @@ const DayList = ({
         }
       })
       .filter((d) => d?.id) as DayDTO[];
-    handleSave(days);
+    handleSave(days, {});
   };
   return (
     <div>
