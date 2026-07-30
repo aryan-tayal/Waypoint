@@ -10,6 +10,7 @@ interface TripInfoProps {
   endDate: string | null;
   isPublic: boolean;
   handleTripInfoEdit(data: Partial<TripDTO>): void;
+  handleTripInfoSave(): void;
   handleSave(days: DayDTO[], data: Partial<TripDTO>): void;
 }
 const convertToDate = (dateStr: string) => {
@@ -24,9 +25,9 @@ const TripInfo = (props: TripInfoProps) => {
   const [editTripInfo, setEditTripInfo] = useState(false);
   const handleTripEdit = (e: React.SubmitEvent) => {
     e.preventDefault();
-    // if (editTripInfo) {
-    //   props.handleSave([], tripInfo);
-    // }
+    if (editTripInfo) {
+      props.handleTripInfoSave();
+    }
     setEditTripInfo((p) => !p);
   };
   const handleStartDateChange = (e: React.ChangeEvent) => {

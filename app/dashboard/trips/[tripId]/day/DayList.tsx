@@ -1,11 +1,7 @@
 "use client";
 import type { DayDTO } from "@/types/day";
-import type { TripDTO } from "@/types/trip";
 import type { DayReducerAction } from "./DayReducer";
-import { useReducer } from "react";
-import { v4 as uuid } from "uuid";
 import Block from "@/types/block";
-import dayReducer from "./DayReducer";
 import CalenderDay from "./CalenderDay";
 
 interface CalendarItem {
@@ -17,9 +13,8 @@ interface DayListProps {
   days: CalendarItem[];
   dispatch(action: DayReducerAction): void;
   tripId: string;
-  handleSave(days: DayDTO[], data: Partial<TripDTO>): void;
 }
-const DayList = ({ days, dispatch, tripId, handleSave }: DayListProps) => {
+const DayList = ({ days, dispatch, tripId }: DayListProps) => {
   const handleAddDay = (e: React.SubmitEvent, date: string) => {
     e.preventDefault();
     dispatch({
@@ -30,17 +25,6 @@ const DayList = ({ days, dispatch, tripId, handleSave }: DayListProps) => {
   };
   const handleBlockChange = (id: string, newBlocks: Block[]) => {
     dispatch({ type: "block-change", id, newBlocks });
-  };
-  const addDaysToDb = async (e: React.SubmitEvent) => {
-    e.preventDefault();
-    // const days = tripDays
-    //   .map((d) => {
-    //     if (d && d.day) {
-    //       return d.day;
-    //     }
-    //   })
-    //   .filter((d) => d?.id) as DayDTO[];
-    // handleSave(days, {});
   };
   return (
     <div>

@@ -85,13 +85,9 @@ const TripPage = ({
         {...trip}
         handleSave={handleSave}
         handleTripInfoEdit={handleTripInfoEdit}
+        handleTripInfoSave={handleTripInfoSave}
       />
-      <DayList
-        days={tripDays}
-        dispatch={dispatch}
-        tripId={trip.id}
-        handleSave={handleSave}
-      />
+      <DayList days={tripDays} dispatch={dispatch} tripId={trip.id} />
       <form action={handleSave}>
         <button type="submit">Save Trip</button>
       </form>
