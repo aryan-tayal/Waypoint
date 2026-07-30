@@ -49,3 +49,9 @@ export async function createTrip(data: TripFormData) {
     }
   }
 }
+export const handleTripChange = async () => {
+  const trip = await Trip.findById(id);
+  if (!trip) {
+    throw new Error("Trip not found!");
+  }
+};

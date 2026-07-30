@@ -12,6 +12,7 @@ interface DayListProps {
   tripId: string;
   tripStartDate: string;
   tripEndDate: string | null;
+  handleSave(days: DayDTO[]): void;
 }
 interface CalendarItem {
   date: Date;
@@ -22,6 +23,7 @@ const DayList = ({
   tripStartDate,
   tripEndDate,
   tripId,
+  handleSave,
 }: DayListProps) => {
   const dayMap = new Map(
     days.map((day) => [new Date(day.date).toDateString(), day]),
@@ -75,7 +77,7 @@ const DayList = ({
         }
       })
       .filter((d) => d?.id) as DayDTO[];
-    await changeDays(days);
+    handleSave(days);
   };
   return (
     <div>

@@ -5,6 +5,7 @@ import type { DayDTO } from "@/types/day";
 import type { TripDTO } from "@/types/trip";
 import { auth } from "@/auth";
 import TripInfo from "./TripInfo";
+import { changeDays } from "@/actions/day";
 // Types
 interface TripProps {
   params: Promise<{ tripId: string }>;
@@ -28,6 +29,10 @@ const Trip = async ({ params }: TripProps) => {
       redirect("/dashboard/trips");
     }
   };
+  const handleSave = async (days: DayDTO[]) => {
+    "use server";
+    await changeDays(days);
+  };
   return (
     <div>
       <TripInfo {...trip} />
@@ -36,6 +41,7 @@ const Trip = async ({ params }: TripProps) => {
         tripId={trip.id}
         tripStartDate={trip.startDate}
         tripEndDate={trip.endDate}
+        handleSave={handleSave}
       />
       <form action={handleDelete}>
         <button type="submit">Delete Trip</button>
