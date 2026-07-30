@@ -6,7 +6,15 @@ import { redirect } from "next/navigation";
 import DayList from "./day/DayList";
 import type { DayDTO } from "@/types/day";
 import type { TripDTO } from "@/types/trip";
-import { useState } from "react";
+import { useState, useReducer } from "react";
+import dayReducer from "./day/DayReducer";
+import { v4 as uuid } from "uuid";
+
+interface CalendarItem {
+  date: Date;
+  day: DayDTO | undefined;
+}
+
 const TripPage = ({
   initialTrip,
   days,
@@ -19,13 +27,44 @@ const TripPage = ({
   handleSave(): void;
 }) => {
   const [trip, setTrip] = useState({ ...initialTrip, days });
+  const dayMap = new Map(
+    days.map((day) => [new Date(day.date).toDateString(), day]),
+  );
+  const calendar: CalendarItem[] = [];
+  const start = new Date(trip.startDate);
+  const end = trip.endDate ? new Date(trip.endDate) : new Date();
+  for (
+    let date = new Date(start);
+    date <= end;
+    date.setDate(date.getDate() + 1)
+  ) {
+    calendar.push({
+      date: new Date(date),
+      day: dayMap.get(date.toDateString()),
+    });
+  }
+  const [tripDays, dispatch] = useReducer(
+    dayReducer,
+    calendar.map((c) => {
+      if (c.day) {
+        return {
+          date: new Date(c.date),
+          day: {
+            ...c.day,
+            blocks: c.day.blocks.map((b) => ({ ...b, clientId: uuid() })),
+          },
+        };
+      } else {
+        return c;
+      }
+    }),
+  );
   const handleDelete = async () => {
     if (await deleteTrip(trip.id)) {
       redirect("/dashboard/trips");
     }
   };
   const handleTripInfoEdit = (data: Partial<TripDTO>) => {
-    console.log(data);
     setTrip((prev) => ({ ...prev, ...data }));
   };
   return (
@@ -36,10 +75,9 @@ const TripPage = ({
         handleTripInfoEdit={handleTripInfoEdit}
       />
       <DayList
-        days={days}
+        days={tripDays}
+        dispatch={dispatch}
         tripId={trip.id}
-        tripStartDate={trip.startDate}
-        tripEndDate={trip.endDate}
         handleSave={handleSave}
       />
       <form action={handleDelete}>

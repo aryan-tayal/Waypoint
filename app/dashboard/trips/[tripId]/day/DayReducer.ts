@@ -28,7 +28,7 @@ interface BlockChangeReducerAction extends BaseReducerAction {
   id: string;
   newBlocks: Block[];
 }
-type DayReducerAction =
+export type DayReducerAction =
   | AddReducerAction
   | DeleteReducerAction
   | DuplicateReducerAction
