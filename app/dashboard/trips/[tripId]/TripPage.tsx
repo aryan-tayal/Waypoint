@@ -6,7 +6,7 @@ import { redirect } from "next/navigation";
 import DayList from "./day/DayList";
 import type { DayDTO } from "@/types/day";
 import type { TripDTO } from "@/types/trip";
-import { useState, useReducer } from "react";
+import { useState, useReducer, useEffect } from "react";
 import dayReducer from "./day/DayReducer";
 import { v4 as uuid } from "uuid";
 
@@ -78,7 +78,13 @@ const TripPage = ({
   const handleTripInfoEdit = (data: Partial<TripDTO>) => {
     setTrip((prev) => ({ ...prev, ...data }));
   };
-
+  useEffect(() => {
+    dispatch({
+      type: "rebuild-calendar",
+      startDate: trip.startDate,
+      endDate: trip.endDate,
+    });
+  }, [trip.startDate, trip.endDate]);
   return (
     <div>
       <TripInfo

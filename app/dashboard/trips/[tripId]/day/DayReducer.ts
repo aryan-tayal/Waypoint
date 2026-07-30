@@ -3,7 +3,13 @@ import type { DayDTO } from "@/types/day";
 import type Block from "@/types/block";
 
 interface BaseReducerAction {
-  type: "add" | "delete" | "duplicate" | "date" | "block-change";
+  type:
+    | "add"
+    | "delete"
+    | "duplicate"
+    | "date"
+    | "block-change"
+    | "rebuild-calendar";
 }
 interface AddReducerAction extends BaseReducerAction {
   type: "add";
@@ -28,12 +34,18 @@ interface BlockChangeReducerAction extends BaseReducerAction {
   id: string;
   newBlocks: Block[];
 }
+interface RebuildCalendarReducerAction extends BaseReducerAction {
+  type: "rebuild-calendar";
+  startDate: string;
+  endDate: string | null;
+}
 export type DayReducerAction =
   | AddReducerAction
   | DeleteReducerAction
   | DuplicateReducerAction
   | DateReducerAction
-  | BlockChangeReducerAction;
+  | BlockChangeReducerAction
+  | RebuildCalendarReducerAction;
 
 interface CalendarItem {
   date: Date;
@@ -72,6 +84,30 @@ const dayReducer = (days: CalendarItem[], action: DayReducerAction) => {
           return d;
         }
       });
+    case "rebuild-calendar": {
+      const dayMap = new Map(
+        days
+          .filter((c) => c.day)
+          .map((c) => [new Date(c.date).toDateString(), c.day!]),
+      );
+
+      const calendar = [];
+
+      const start = new Date(action.startDate);
+      const end = action.endDate ? new Date(action.endDate) : new Date();
+
+      for (
+        let date = new Date(start);
+        date <= end;
+        date.setDate(date.getDate() + 1)
+      ) {
+        calendar.push({
+          date: new Date(date),
+          day: dayMap.get(date.toDateString()),
+        });
+      }
+      return calendar;
+    }
     default: {
       console.log(action.type);
       throw new Error("Unknown action type");
