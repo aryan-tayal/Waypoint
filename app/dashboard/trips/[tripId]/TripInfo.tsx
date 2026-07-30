@@ -29,6 +29,20 @@ const TripInfo = (props: TripInfoProps) => {
     }
     setEditTripInfo((p) => !p);
   };
+  const handleStartDateChange = (e: React.ChangeEvent) => {
+    const target = e.target as HTMLInputElement;
+    setTripInfo((p) => ({
+      ...p,
+      startDate: new Date(target.value).toDateString(),
+    }));
+  };
+  const handleEndDateChange = (e: React.ChangeEvent) => {
+    const target = e.target as HTMLInputElement;
+    setTripInfo((p) => ({
+      ...p,
+      endDate: new Date(target.value).toDateString(),
+    }));
+  };
   return (
     <div>
       Trip # {tripInfo.id}
@@ -62,12 +76,7 @@ const TripInfo = (props: TripInfoProps) => {
               type="date"
               value={convertToDate(tripInfo.startDate)}
               id="startDate"
-              onChange={(e) =>
-                setTripInfo((p) => ({
-                  ...p,
-                  startDate: new Date(e.target.value).toDateString(),
-                }))
-              }
+              onChange={handleStartDateChange}
             />
           </div>
           <div>
@@ -76,12 +85,7 @@ const TripInfo = (props: TripInfoProps) => {
               type="date"
               value={tripInfo.endDate ? convertToDate(tripInfo.endDate) : ""}
               id="endDate"
-              onChange={(e) =>
-                setTripInfo((p) => ({
-                  ...p,
-                  endDate: new Date(e.target.value).toDateString(),
-                }))
-              }
+              onChange={handleEndDateChange}
             />
           </div>
           <button onClick={() => setTripInfo((p) => ({ ...p, endDate: null }))}>
