@@ -4,6 +4,7 @@ import DayList from "./day/DayList";
 import type { DayDTO } from "@/types/day";
 import type { TripDTO } from "@/types/trip";
 import { auth } from "@/auth";
+import TripInfo from "./TripInfo";
 // Types
 interface TripProps {
   params: Promise<{ tripId: string }>;
@@ -29,12 +30,7 @@ const Trip = async ({ params }: TripProps) => {
   };
   return (
     <div>
-      Trip # {trip.id}
-      <h1>{trip.title}</h1>
-      <span>
-        {trip.startDate} {trip.endDate && ` - ${trip.endDate}`}
-      </span>
-      <span>{trip.endDate ? "Completed" : "Ongoing"}</span>
+      <TripInfo {...trip} />
       <DayList
         days={days}
         tripId={trip.id}
