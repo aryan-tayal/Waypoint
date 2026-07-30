@@ -11,6 +11,13 @@ interface TripInfoProps {
   isPublic: boolean;
   handleSave(days: DayDTO[], data: Partial<TripDTO>): void;
 }
+const convertToDate = (dateStr: string) => {
+  const date = new Date(dateStr);
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+};
 
 const TripInfo = (props: TripInfoProps) => {
   const [editTripInfo, setEditTripInfo] = useState(false);
@@ -47,9 +54,39 @@ const TripInfo = (props: TripInfoProps) => {
             onChange={(e) =>
               setTripInfo((p) => ({ ...p, bio: e.target.value }))
             }
-          >
-            {tripInfo.bio}
-          </textarea>
+            value={tripInfo.bio}
+          ></textarea>
+          <div>
+            <label htmlFor="startDate">Start Date</label>
+            <input
+              type="date"
+              value={convertToDate(tripInfo.startDate)}
+              id="startDate"
+              onChange={(e) =>
+                setTripInfo((p) => ({
+                  ...p,
+                  startDate: new Date(e.target.value).toDateString(),
+                }))
+              }
+            />
+          </div>
+          <div>
+            <label htmlFor="endDate">End Date</label>
+            <input
+              type="date"
+              value={tripInfo.endDate ? convertToDate(tripInfo.endDate) : ""}
+              id="endDate"
+              onChange={(e) =>
+                setTripInfo((p) => ({
+                  ...p,
+                  endDate: new Date(e.target.value).toDateString(),
+                }))
+              }
+            />
+          </div>
+          <button onClick={() => setTripInfo((p) => ({ ...p, endDate: null }))}>
+            Clear End Date
+          </button>
           <span>
             {tripInfo.startDate} {tripInfo.endDate && ` - ${tripInfo.endDate}`}
           </span>

@@ -51,7 +51,6 @@ export async function createTrip(data: TripFormData) {
   }
 }
 export const editTrip = async (id: string, data: Partial<TripData>) => {
-  console.log(data);
   const trip = await Trip.findByIdAndUpdate(id, data);
   if (!trip) {
     throw new Error("Trip not found!");
