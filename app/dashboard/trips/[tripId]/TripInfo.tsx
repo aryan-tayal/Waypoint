@@ -1,3 +1,5 @@
+"use client";
+import { useState } from "react";
 interface TripInfoProps {
   id: string;
   title: string;
@@ -6,17 +8,16 @@ interface TripInfoProps {
   isPublic: boolean;
 }
 
-const TripInfo = ({ id, title, endDate, startDate }: TripInfoProps) => {
+const TripInfo = (props: TripInfoProps) => {
+  const [tripInfo, setTripInfo] = useState(props);
   return (
     <div>
-      Trip # {id}
-      <h1>
-        <input type="text" readOnly value={title} />
-      </h1>
+      Trip # {tripInfo.id}
+      <input type="text" readOnly value={tripInfo.title} />
       <span>
-        {startDate} {endDate && ` - ${endDate}`}
+        {tripInfo.startDate} {tripInfo.endDate && ` - ${tripInfo.endDate}`}
       </span>
-      <span>{endDate ? "Completed" : "Ongoing"}</span>
+      <span>{tripInfo.endDate ? "Completed" : "Ongoing"}</span>
     </div>
   );
 };
