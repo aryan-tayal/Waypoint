@@ -78,6 +78,18 @@ const TripPage = ({
   const handleTripInfoEdit = (data: Partial<TripDTO>) => {
     setTrip((prev) => ({ ...prev, ...data }));
   };
+  const checkCalender = (startDate: Date, endDate: Date) => {
+    const toCut = tripDays.filter(
+      (d) =>
+        d.day &&
+        (d.date < startDate || (trip.endDate ? d.date > endDate : false)),
+    );
+    if (toCut.length) {
+      console.log("Delete days before changing date", toCut);
+      return false;
+    }
+    return true;
+  };
   useEffect(() => {
     dispatch({
       type: "rebuild-calendar",
@@ -92,6 +104,7 @@ const TripPage = ({
         handleSave={handleSave}
         handleTripInfoEdit={handleTripInfoEdit}
         handleTripInfoSave={handleTripInfoSave}
+        checkCalender={checkCalender}
       />
       <DayList days={tripDays} dispatch={dispatch} tripId={trip.id} />
       <form action={handleSave}>

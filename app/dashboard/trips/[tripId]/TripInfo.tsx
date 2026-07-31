@@ -1,7 +1,7 @@
 "use client";
 import type { DayDTO } from "@/types/day";
 import type { TripDTO } from "@/types/trip";
-import { useState } from "react";
+import { useRef, useState } from "react";
 interface TripInfoProps {
   id: string;
   bio: string;
@@ -12,6 +12,7 @@ interface TripInfoProps {
   handleTripInfoEdit(data: Partial<TripDTO>): void;
   handleTripInfoSave(): void;
   handleSave(days: DayDTO[], data: Partial<TripDTO>): void;
+  checkCalender(startDate: Date, endDate: Date): void;
 }
 const convertToDate = (dateStr: string) => {
   const date = new Date(dateStr);
@@ -23,6 +24,7 @@ const convertToDate = (dateStr: string) => {
 
 const TripInfo = (props: TripInfoProps) => {
   const [editTripInfo, setEditTripInfo] = useState(false);
+  const inputStartDate = useRef<HTMLInputElement>(null);
   const handleTripEdit = (e: React.SubmitEvent) => {
     e.preventDefault();
     if (editTripInfo) {
@@ -30,11 +32,16 @@ const TripInfo = (props: TripInfoProps) => {
     }
     setEditTripInfo((p) => !p);
   };
-  const handleStartDateChange = (e: React.ChangeEvent) => {
-    const target = e.target as HTMLInputElement;
-    props.handleTripInfoEdit({
-      startDate: new Date(target.value).toDateString(),
-    });
+  const handleStartDateChange = () => {
+    if (inputStartDate.current) {
+      props.checkCalender(
+        new Date(inputStartDate.current.value),
+        new Date(inputEndDate.current.value),
+      );
+      props.handleTripInfoEdit({
+        startDate: new Date(inputStartDate.current.value).toDateString(),
+      });
+    }
   };
   const handleEndDateChange = (e: React.ChangeEvent) => {
     const target = e.target as HTMLInputElement;
@@ -42,6 +49,7 @@ const TripInfo = (props: TripInfoProps) => {
       endDate: new Date(target.value).toDateString(),
     });
   };
+
   return (
     <div>
       Trip # {props.id}
@@ -71,9 +79,10 @@ const TripInfo = (props: TripInfoProps) => {
             <label htmlFor="startDate">Start Date</label>
             <input
               type="date"
-              value={convertToDate(props.startDate)}
+              defaultValue={convertToDate(props.startDate)}
               id="startDate"
-              onChange={handleStartDateChange}
+              onBlur={handleStartDateChange}
+              ref={inputStartDate}
             />
           </div>
           <div>
