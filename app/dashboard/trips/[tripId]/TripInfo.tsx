@@ -12,7 +12,7 @@ interface TripInfoProps {
   handleTripInfoEdit(data: Partial<TripDTO>): void;
   handleTripInfoSave(): void;
   handleSave(days: DayDTO[], data: Partial<TripDTO>): void;
-  checkCalender(startDate: Date, endDate: Date): void;
+  checkCalender(startDate: Date, endDate: Date | undefined): boolean;
 }
 const convertToDate = (dateStr: string) => {
   const date = new Date(dateStr);
@@ -25,6 +25,7 @@ const convertToDate = (dateStr: string) => {
 const TripInfo = (props: TripInfoProps) => {
   const [editTripInfo, setEditTripInfo] = useState(false);
   const inputStartDate = useRef<HTMLInputElement>(null);
+  const inputEndDate = useRef<HTMLInputElement>(null);
   const handleTripEdit = (e: React.SubmitEvent) => {
     e.preventDefault();
     if (editTripInfo) {
@@ -34,22 +35,46 @@ const TripInfo = (props: TripInfoProps) => {
   };
   const handleStartDateChange = () => {
     if (inputStartDate.current) {
-      props.checkCalender(
-        new Date(inputStartDate.current.value),
-        new Date(inputEndDate.current.value),
-      );
-      props.handleTripInfoEdit({
-        startDate: new Date(inputStartDate.current.value).toDateString(),
-      });
+      if (
+        props.checkCalender(
+          new Date(inputStartDate.current.value),
+          inputEndDate.current
+            ? new Date(inputEndDate.current.value)
+            : undefined,
+        )
+      ) {
+        props.handleTripInfoEdit({
+          startDate: new Date(inputStartDate.current.value).toDateString(),
+        });
+      } else {
+        inputStartDate.current.value = convertToDate(props.startDate);
+      }
     }
   };
   const handleEndDateChange = (e: React.ChangeEvent) => {
-    const target = e.target as HTMLInputElement;
-    props.handleTripInfoEdit({
-      endDate: new Date(target.value).toDateString(),
-    });
+    if (inputEndDate.current && inputStartDate.current) {
+      if (
+        props.checkCalender(
+          new Date(inputStartDate.current?.value),
+          new Date(inputEndDate.current.value),
+        )
+      ) {
+        props.handleTripInfoEdit({
+          endDate: new Date(inputEndDate.current.value).toDateString(),
+        });
+      } else {
+        inputEndDate.current.value = props.endDate
+          ? convertToDate(props.endDate)
+          : "";
+      }
+    }
   };
-
+  const handleEndDateClear = () => {
+    if (inputEndDate.current) {
+      inputEndDate.current.value = "";
+      props.handleTripInfoEdit({ endDate: null });
+    }
+  };
   return (
     <div>
       Trip # {props.id}
@@ -89,14 +114,13 @@ const TripInfo = (props: TripInfoProps) => {
             <label htmlFor="endDate">End Date</label>
             <input
               type="date"
-              value={props.endDate ? convertToDate(props.endDate) : ""}
+              defaultValue={props.endDate ? convertToDate(props.endDate) : ""}
               id="endDate"
-              onChange={handleEndDateChange}
+              onBlur={handleEndDateChange}
+              ref={inputEndDate}
             />
           </div>
-          <button onClick={() => props.handleTripInfoEdit({ endDate: null })}>
-            Clear End Date
-          </button>
+          <button onClick={handleEndDateClear}>Clear End Date</button>
           <span>
             {props.startDate} {props.endDate && ` - ${props.endDate}`}
           </span>

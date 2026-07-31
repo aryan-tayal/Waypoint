@@ -78,11 +78,14 @@ const TripPage = ({
   const handleTripInfoEdit = (data: Partial<TripDTO>) => {
     setTrip((prev) => ({ ...prev, ...data }));
   };
-  const checkCalender = (startDate: Date, endDate: Date) => {
+  const checkCalender = (startDate: Date, endDate: Date | undefined) => {
     const toCut = tripDays.filter(
       (d) =>
         d.day &&
-        (d.date < startDate || (trip.endDate ? d.date > endDate : false)),
+        (new Date(d.date.toDateString()) < new Date(startDate.toDateString()) ||
+          (endDate
+            ? new Date(d.date.toDateString()) > new Date(endDate.toDateString())
+            : false)),
     );
     if (toCut.length) {
       console.log("Delete days before changing date", toCut);
