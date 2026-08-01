@@ -1,7 +1,10 @@
 "use client";
+import { CldUploadButton } from "next-cloudinary";
+import type { CloudinaryUploadWidgetInfo } from "next-cloudinary";
 import { createTrip } from "@/actions/trips";
 import { useForm } from "react-hook-form";
 import { redirect } from "next/navigation";
+import { useState } from "react";
 
 interface FormData {
   title: string;
@@ -11,6 +14,8 @@ interface FormData {
 }
 
 const NewTripForm = ({}) => {
+  const [uploadedImage, setUploadedImage] =
+    useState<CloudinaryUploadWidgetInfo | null>(null);
   const {
     register,
     handleSubmit,
@@ -46,6 +51,30 @@ const NewTripForm = ({}) => {
         <label htmlFor="isPublic">Make Public</label>
         <input type="checkbox" id="isPublic" {...register("isPublic")} />
       </div>
+      <div>
+        <CldUploadButton
+          uploadPreset="your_upload_preset"
+          onSuccess={(result) => {
+            if (result.info && typeof result.info !== "string") {
+              setUploadedImage(result.info);
+              console.log("Upload successful:", result.info);
+            }
+          }}
+          onQueuesEnd={(result, { widget }) => {
+            widget.close();
+          }}
+        >
+          Upload Image
+        </CldUploadButton>
+      </div>
+      {uploadedImage && (
+        <div style={{ marginTop: "2rem" }}>
+          <p>Upload successful!</p>
+          <p>
+            <strong>Public ID:</strong> {uploadedImage.public_id}
+          </p>
+        </div>
+      )}
       <div>
         <button type="submit">Create</button>
       </div>
