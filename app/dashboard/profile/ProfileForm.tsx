@@ -16,6 +16,7 @@ const ProfileForm = ({
     defaultValues: {
       name: user?.name,
       email: user?.email,
+      bio: user?.bio,
       password: user?.password,
       isPublic: user?.isPublic,
     },
@@ -42,6 +43,10 @@ const ProfileForm = ({
             {...register("email", { required: true })}
             readOnly
           />
+        </div>
+        <div>
+          <label htmlFor="bio">Bio</label>
+          <textarea id="bio" {...register("bio")}></textarea>
         </div>
         <button>Update Profile</button>
       </form>
