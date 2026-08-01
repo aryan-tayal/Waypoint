@@ -6,6 +6,7 @@ export interface ITrip {
   bio: string;
   startDate: Date;
   endDate: Date;
+  coverImg: string;
   owner: mongoose.Types.ObjectId;
 }
 
@@ -26,6 +27,10 @@ const TripSchema = new mongoose.Schema({
   },
   endDate: {
     type: Date,
+  },
+  coverImg: {
+    type: String,
+    required: true,
   },
   owner: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true },
 });

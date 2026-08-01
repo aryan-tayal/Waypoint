@@ -10,6 +10,7 @@ export interface TripDTO {
   endDate: string | null;
   bio: string;
   owner: string;
+  coverImg: string;
 }
 export interface TripData extends Omit<TripDTO, "owner"> {
   days: DayDTO[];

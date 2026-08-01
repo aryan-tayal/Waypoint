@@ -30,6 +30,7 @@ export const toTripDTO = (trip: TripDocument): TripDTO => ({
   startDate: trip.startDate.toDateString(),
   endDate: trip.endDate?.toDateString() ?? null,
   owner: trip.owner.toString(),
+  coverImg: trip.coverImg,
 });
 export const toPopulatedTripDTO = (
   trip: PopulatedTrip,
@@ -40,6 +41,7 @@ export const toPopulatedTripDTO = (
   isPublic: trip.isPublic,
   startDate: trip.startDate.toDateString(),
   endDate: trip.endDate?.toDateString() ?? null,
+  coverImg: trip.coverImg,
   ownerName: trip.owner.name,
   ownerImage: trip.owner.image,
   ownerId: trip.owner._id.toString(),

@@ -10,6 +10,7 @@ interface TripFormData {
   startDate: string;
   endDate?: string;
   isPublic: boolean;
+  coverImg: string;
 }
 function isValidDate(dateString: string) {
   const date = new Date(dateString);
@@ -20,6 +21,7 @@ function isValidDate(dateString: string) {
 }
 export async function createTrip(data: TripFormData) {
   try {
+    await dbConnect();
     const session = await auth();
     if (!session || !session.user.email) {
       throw new Error("User not found.");
@@ -32,6 +34,7 @@ export async function createTrip(data: TripFormData) {
     if (
       !data.title ||
       !data.startDate ||
+      !data.coverImg ||
       !isValidDate(data.startDate) ||
       (data.endDate && !isValidDate(data.endDate))
     ) {

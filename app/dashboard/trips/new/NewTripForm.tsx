@@ -22,7 +22,13 @@ const NewTripForm = ({}) => {
     formState: { errors },
   } = useForm<FormData>();
   const handleCreateTrip = async (data: FormData) => {
-    const trip = await createTrip(data);
+    if (!uploadedImage) {
+      return console.log("Add Cover Image");
+    }
+    const trip = await createTrip({
+      ...data,
+      coverImg: uploadedImage.public_id,
+    });
     redirect(`/dashboard/trips/${trip?.id}`);
   };
   return (
@@ -52,13 +58,14 @@ const NewTripForm = ({}) => {
         <input type="checkbox" id="isPublic" {...register("isPublic")} />
       </div>
       <div>
+        {uploadedImage && "image uploaded"}
         <CldUploadButton
           uploadPreset="waypoint"
           options={{
-            folder: "covers",
+            folder: "/waypoint/covers",
             maxFiles: 1,
             maxFileSize: 5 * 1024 * 1024,
-            resourceType: "png, jpg, jpeg, webp",
+            resourceType: "image",
           }}
           onSuccess={(result) => {
             if (result.info && typeof result.info !== "string") {
@@ -72,14 +79,6 @@ const NewTripForm = ({}) => {
           Upload Image
         </CldUploadButton>
       </div>
-      {uploadedImage && (
-        <div style={{ marginTop: "2rem" }}>
-          <p>Upload successful!</p>
-          <p>
-            <strong>Public ID:</strong> {uploadedImage.public_id}
-          </p>
-        </div>
-      )}
       <div>
         <button type="submit">Create</button>
       </div>
