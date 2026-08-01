@@ -53,11 +53,16 @@ const NewTripForm = ({}) => {
       </div>
       <div>
         <CldUploadButton
-          uploadPreset="your_upload_preset"
+          uploadPreset="waypoint"
+          options={{
+            folder: "covers",
+            maxFiles: 1,
+            maxFileSize: 5 * 1024 * 1024,
+            resourceType: "png, jpg, jpeg, webp",
+          }}
           onSuccess={(result) => {
             if (result.info && typeof result.info !== "string") {
               setUploadedImage(result.info);
-              console.log("Upload successful:", result.info);
             }
           }}
           onQueuesEnd={(result, { widget }) => {
