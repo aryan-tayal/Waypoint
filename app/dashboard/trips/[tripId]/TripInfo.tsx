@@ -1,4 +1,5 @@
 "use client";
+import CoverLarge from "@/app/components/Images/CoverLarge";
 import type { DayDTO } from "@/types/day";
 import type { TripDTO } from "@/types/trip";
 import { useRef, useState } from "react";
@@ -9,6 +10,7 @@ interface TripInfoProps {
   startDate: string;
   endDate: string | null;
   isPublic: boolean;
+  coverImg: string;
   handleTripInfoEdit(data: Partial<TripDTO>): void;
   handleTripInfoSave(): void;
   handleSave(days: DayDTO[], data: Partial<TripDTO>): void;
@@ -86,6 +88,7 @@ const TripInfo = (props: TripInfoProps) => {
             {props.startDate} {props.endDate && ` - ${props.endDate}`}
           </span>
           <span>{props.endDate ? "Completed" : "Ongoing"}</span>
+          <CoverLarge id={props.coverImg} />
         </div>
       ) : (
         <div>
