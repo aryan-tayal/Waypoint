@@ -10,6 +10,7 @@ interface FormData {
   title: string;
   startDate: string;
   endDate?: string;
+  bio: string;
   isPublic: boolean;
 }
 
@@ -40,6 +41,10 @@ const NewTripForm = ({}) => {
           id="title"
           {...register("title", { required: true })}
         />
+      </div>
+      <div>
+        <label htmlFor="title">Trip Bio</label>
+        <textarea {...register("bio", { required: true })}></textarea>
       </div>
       <div>
         <label htmlFor="startDate">Start Date</label>
