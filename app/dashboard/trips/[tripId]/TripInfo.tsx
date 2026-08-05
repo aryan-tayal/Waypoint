@@ -3,6 +3,7 @@ import CoverLarge from "@/app/components/Images/CoverLarge";
 import type { DayDTO } from "@/types/day";
 import type { TripDTO } from "@/types/trip";
 import { useRef, useState } from "react";
+
 interface TripInfoProps {
   id: string;
   bio: string;
@@ -88,7 +89,7 @@ const TripInfo = (props: TripInfoProps) => {
             {props.startDate} {props.endDate && ` - ${props.endDate}`}
           </span>
           <span>{props.endDate ? "Completed" : "Ongoing"}</span>
-          <CoverLarge id={props.coverImg} />
+          <CoverLarge src={props.coverImg} />
         </div>
       ) : (
         <div>

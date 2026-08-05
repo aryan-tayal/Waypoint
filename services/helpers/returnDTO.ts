@@ -13,6 +13,7 @@ import { HydratedDocument } from "mongoose";
 
 import type { ITrip } from "@/models/Trip";
 import type { IDay } from "@/models/Day";
+import { getImageUrl } from "@/lib/cloudinary";
 
 type TripDocument = HydratedDocument<ITrip>;
 type DayDocument = HydratedDocument<IDay>;
@@ -30,7 +31,7 @@ export const toTripDTO = (trip: TripDocument): TripDTO => ({
   startDate: trip.startDate.toDateString(),
   endDate: trip.endDate?.toDateString() ?? null,
   owner: trip.owner.toString(),
-  coverImg: trip.coverImg,
+  coverImg: getImageUrl(trip.coverImg),
 });
 export const toPopulatedTripDTO = (
   trip: PopulatedTrip,
@@ -41,7 +42,7 @@ export const toPopulatedTripDTO = (
   isPublic: trip.isPublic,
   startDate: trip.startDate.toDateString(),
   endDate: trip.endDate?.toDateString() ?? null,
-  coverImg: trip.coverImg,
+  coverImg: getImageUrl(trip.coverImg),
   ownerName: trip.owner.name,
   ownerImage: trip.owner.image,
   ownerId: trip.owner._id.toString(),

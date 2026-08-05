@@ -1,6 +1,4 @@
 "use client";
-import { CldUploadButton } from "next-cloudinary";
-import type { CloudinaryUploadWidgetInfo } from "next-cloudinary";
 import { createTrip } from "@/actions/trips";
 import { useForm } from "react-hook-form";
 import { redirect } from "next/navigation";
@@ -74,26 +72,6 @@ const NewTripForm = ({}) => {
           accept="image/jpeg,image/png,image/webp"
           onChange={handleFileChange}
         />
-        {/* {uploadedImage && "image uploaded"}
-        <CldUploadButton
-          uploadPreset="waypoint"
-          options={{
-            folder: "/waypoint/covers",
-            maxFiles: 1,
-            maxFileSize: 5 * 1024 * 1024,
-            resourceType: "image",
-          }}
-          onSuccess={(result) => {
-            if (result.info && typeof result.info !== "string") {
-              setUploadedImage(result.info);
-            }
-          }}
-          onQueuesEnd={(result, { widget }) => {
-            widget.close();
-          }}
-        >
-          Upload Image
-        </CldUploadButton> */}
       </div>
       <div>
         <button type="submit">Create</button>

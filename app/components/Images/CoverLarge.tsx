@@ -1,10 +1,9 @@
-"use client";
-// import { CldImage } from "next-cloudinary";
+import Image from "next/image";
 
-const CoverLarge = ({ id }: { id: string }) => {
+const CoverLarge = ({ src }: { src: string }) => {
   return (
     <div>
-      {/* <CldImage src={id} width="150" height="150" alt="Cover image" /> */}
+      <Image src={src} width="150" height="150" alt="Cover image" />
     </div>
   );
 };

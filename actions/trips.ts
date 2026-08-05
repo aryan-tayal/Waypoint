@@ -5,7 +5,6 @@ import { auth } from "@/auth";
 import User from "@/models/User";
 import { TripData } from "@/types/trip";
 import { uploadImage } from "./cloudinary";
-import { use } from "react";
 
 interface TripFormData {
   title: string;

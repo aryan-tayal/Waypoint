@@ -6,4 +6,11 @@ cloudinary.config({
   api_secret: process.env.CLOUDINARY_API_SECRET,
 });
 
+export const getImageUrl = (publicId: string) => {
+  return cloudinary.url(publicId, {
+    resource_type: "image",
+    secure: true,
+  });
+};
+
 export default cloudinary;
