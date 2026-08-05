@@ -15,20 +15,25 @@ interface FormData {
 }
 
 const NewTripForm = ({}) => {
-  const [uploadedImage, setUploadedImage] =
-    useState<CloudinaryUploadWidgetInfo | null>(null);
+  const [uploadedImage, setUploadedImage] = useState<File>();
   const {
     register,
     handleSubmit,
     formState: { errors },
   } = useForm<FormData>();
+  const handleFileChange = (e: React.ChangeEvent) => {
+    const target = e.target as HTMLInputElement;
+    if (target.files) {
+      setUploadedImage(target.files[0]);
+    }
+  };
   const handleCreateTrip = async (data: FormData) => {
     if (!uploadedImage) {
       return console.log("Add Cover Image");
     }
     const trip = await createTrip({
       ...data,
-      coverImg: uploadedImage.public_id,
+      coverImg: uploadedImage,
     });
     redirect(`/dashboard/trips/${trip?.id}`);
   };
@@ -64,6 +69,12 @@ const NewTripForm = ({}) => {
       </div>
       <div>
         {uploadedImage && "image uploaded"}
+        <input
+          type="file"
+          accept="image/jpeg,image/png,image/webp"
+          onChange={handleFileChange}
+        />
+        {/* {uploadedImage && "image uploaded"}
         <CldUploadButton
           uploadPreset="waypoint"
           options={{
@@ -82,7 +93,7 @@ const NewTripForm = ({}) => {
           }}
         >
           Upload Image
-        </CldUploadButton>
+        </CldUploadButton> */}
       </div>
       <div>
         <button type="submit">Create</button>
