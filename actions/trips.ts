@@ -5,6 +5,7 @@ import { auth } from "@/auth";
 import User from "@/models/User";
 import { TripData } from "@/types/trip";
 import { uploadImage } from "./cloudinary";
+import { use } from "react";
 
 interface TripFormData {
   title: string;
@@ -31,25 +32,26 @@ export async function createTrip(data: TripFormData) {
     if (!user) {
       throw new Error("User not found.");
     }
-    const imgResult = await uploadImage(data.coverImg, "/covers");
     if (
       !data.title ||
       !data.startDate ||
       !data.coverImg ||
-      !imgResult ||
       !isValidDate(data.startDate) ||
       (data.endDate && !isValidDate(data.endDate))
     ) {
       throw new Error("Invalid or empty data provided.");
     }
-    const trip = await Trip.create({
-      ...data,
-      owner: user._id,
-      coverImg: imgResult,
-    });
-    if (!trip) {
-      throw new Error("Error in creating new trip.");
+    const trip = new Trip(data);
+    const imgResult = await uploadImage(
+      data.coverImg,
+      `/${trip._id.toString()}/cover`,
+    );
+    if (!imgResult) {
+      throw new Error("Error in uploading cover image");
     }
+    trip.coverImg = imgResult;
+    trip.owner = user._id;
+    await trip.save();
     return { id: trip._id.toString() };
   } catch (e) {
     if (e instanceof Error) {
