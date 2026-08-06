@@ -3,7 +3,7 @@ import mongoose from "mongoose";
 interface BaseBlock {
   _id?: mongoose.ObjectId;
   clientId: string;
-  type: "text" | "budget" | "location";
+  type: "text" | "budget" | "location" | "image";
   order: number;
 }
 interface TextBlock extends BaseBlock {
@@ -22,6 +22,10 @@ interface LocationBlock extends BaseBlock {
   lat: number;
   lng: number;
 }
-type Block = TextBlock | BudgetBlock | LocationBlock;
+interface ImageBlock extends BaseBlock {
+  type: "image";
+  images: string[];
+}
+type Block = TextBlock | BudgetBlock | LocationBlock | ImageBlock;
 
 export default Block;

@@ -49,6 +49,14 @@ const LocationBlockSchema = new mongoose.Schema(
     _id: false,
   },
 );
+
+const ImageBlockSchema = new mongoose.Schema(
+  {
+    images: [{ type: String, required: true }],
+  },
+  { _id: false },
+);
+
 const BlockSchema = new mongoose.Schema(
   {
     order: {
@@ -82,6 +90,7 @@ const blocksPath = DaySchema.path(
 blocksPath.discriminator("text", TextBlockSchema);
 blocksPath.discriminator("budget", BudgetBlockSchema);
 blocksPath.discriminator("location", LocationBlockSchema);
+blocksPath.discriminator("image", ImageBlockSchema);
 
 const Day: Model<IDay> =
   mongoose.models.Day || mongoose.model<IDay>("Day", DaySchema);
