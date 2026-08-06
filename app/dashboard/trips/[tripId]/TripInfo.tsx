@@ -1,7 +1,10 @@
 "use client";
+import { editTripCover } from "@/actions/trips";
+import CoverLarge from "@/app/components/Images/CoverLarge";
 import type { DayDTO } from "@/types/day";
 import type { TripDTO } from "@/types/trip";
 import { useRef, useState } from "react";
+
 interface TripInfoProps {
   id: string;
   bio: string;
@@ -9,6 +12,7 @@ interface TripInfoProps {
   startDate: string;
   endDate: string | null;
   isPublic: boolean;
+  coverImg: string;
   handleTripInfoEdit(data: Partial<TripDTO>): void;
   handleTripInfoSave(): void;
   handleSave(days: DayDTO[], data: Partial<TripDTO>): void;
@@ -24,8 +28,10 @@ const convertToDate = (dateStr: string) => {
 
 const TripInfo = (props: TripInfoProps) => {
   const [editTripInfo, setEditTripInfo] = useState(false);
+  const [uploadedImage, setUploadedImage] = useState<File>();
   const inputStartDate = useRef<HTMLInputElement>(null);
   const inputEndDate = useRef<HTMLInputElement>(null);
+
   const handleTripEdit = (e: React.SubmitEvent) => {
     e.preventDefault();
     if (editTripInfo) {
@@ -75,6 +81,13 @@ const TripInfo = (props: TripInfoProps) => {
       props.handleTripInfoEdit({ endDate: null });
     }
   };
+  const handleFileChange = (e: React.ChangeEvent) => {
+    const target = e.target as HTMLInputElement;
+    if (target.files) {
+      setUploadedImage(target.files[0]);
+      editTripCover(props.id, target.files[0]);
+    }
+  };
   return (
     <div>
       Trip # {props.id}
@@ -86,6 +99,7 @@ const TripInfo = (props: TripInfoProps) => {
             {props.startDate} {props.endDate && ` - ${props.endDate}`}
           </span>
           <span>{props.endDate ? "Completed" : "Ongoing"}</span>
+          <CoverLarge src={props.coverImg} />
         </div>
       ) : (
         <div>
@@ -125,6 +139,14 @@ const TripInfo = (props: TripInfoProps) => {
             {props.startDate} {props.endDate && ` - ${props.endDate}`}
           </span>
           <span>{props.endDate ? "Completed" : "Ongoing"}</span>
+          <div>
+            {uploadedImage && "image uploaded"}
+            <input
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+              onChange={handleFileChange}
+            />
+          </div>
         </div>
       )}
       <form onSubmit={handleTripEdit}>
