@@ -4,6 +4,7 @@ import TextBlock from "../blocks/TextBlock";
 import LocationBlock from "../blocks/LocationBlock";
 import BudgetBlock from "../blocks/BudgetBlock";
 import { v4 as uuid } from "uuid";
+import ImageBlock from "../blocks/ImageBlock";
 
 interface DayEditorProps {
   dayId: string;
@@ -18,7 +19,7 @@ const DayEditor = ({
   handleDeleteDay,
   handleBlockChange,
 }: DayEditorProps) => {
-  const handleAddBlock = (type: "text" | "location" | "budget") => {
+  const handleAddBlock = (type: "text" | "location" | "budget" | "image") => {
     const newBlock = {
       clientId: uuid(),
       order: blocks.length,
@@ -54,6 +55,15 @@ const DayEditor = ({
           },
         ]);
         break;
+      case "image":
+        handleBlockChange(dayId, [
+          ...blocks,
+          {
+            ...newBlock,
+            type,
+            images: [],
+          },
+        ]);
     }
   };
   const handleDelete = (id: string) => {
@@ -82,6 +92,7 @@ const DayEditor = ({
         Add location block
       </button>
       <button onClick={() => handleAddBlock("budget")}>Add budget block</button>
+      <button onClick={() => handleAddBlock("image")}>Add image block</button>
 
       {blocks.map((block) => {
         switch (block.type) {
@@ -106,6 +117,15 @@ const DayEditor = ({
           case "budget":
             return (
               <BudgetBlock
+                key={block.clientId}
+                {...block}
+                handleDelete={() => handleDelete(block.clientId)}
+                handleChange={onBlockChange}
+              />
+            );
+          case "image":
+            return (
+              <ImageBlock
                 key={block.clientId}
                 {...block}
                 handleDelete={() => handleDelete(block.clientId)}

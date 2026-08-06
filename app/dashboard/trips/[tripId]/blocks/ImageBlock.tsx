@@ -8,7 +8,7 @@ interface ImageBlockProps {
   images: string[];
 }
 
-const BudgetBlock = ({
+const ImageBlock = ({
   handleDelete,
   handleChange,
   clientId,
@@ -39,4 +39,4 @@ const BudgetBlock = ({
   );
 };
 
-export default BudgetBlock;
+export default ImageBlock;
