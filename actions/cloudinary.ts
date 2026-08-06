@@ -1,7 +1,6 @@
 "use server";
 import cloudinary from "@/lib/cloudinary";
 import type { UploadApiResponse } from "cloudinary";
-import { resolve } from "path";
 
 export const uploadImage = async (file: File, folder: string) => {
   const buffer = Buffer.from(await file.arrayBuffer());
@@ -29,4 +28,10 @@ export const deleteImagesFolder = async (folder: string) => {
   await cloudinary.api.delete_folder(`${folder}/cover`);
   await cloudinary.api.delete_folder(`${folder}/days`);
   await cloudinary.api.delete_folder(folder);
+};
+export const deleteImage = async (publicId: string) => {
+  return await cloudinary.uploader.destroy(publicId, {
+    resource_type: "image",
+    type: "upload",
+  });
 };
