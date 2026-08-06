@@ -1,4 +1,5 @@
 "use client";
+import { editTripCover } from "@/actions/trips";
 import CoverLarge from "@/app/components/Images/CoverLarge";
 import type { DayDTO } from "@/types/day";
 import type { TripDTO } from "@/types/trip";
@@ -27,8 +28,10 @@ const convertToDate = (dateStr: string) => {
 
 const TripInfo = (props: TripInfoProps) => {
   const [editTripInfo, setEditTripInfo] = useState(false);
+  const [uploadedImage, setUploadedImage] = useState<File>();
   const inputStartDate = useRef<HTMLInputElement>(null);
   const inputEndDate = useRef<HTMLInputElement>(null);
+
   const handleTripEdit = (e: React.SubmitEvent) => {
     e.preventDefault();
     if (editTripInfo) {
@@ -76,6 +79,13 @@ const TripInfo = (props: TripInfoProps) => {
     if (inputEndDate.current) {
       inputEndDate.current.value = "";
       props.handleTripInfoEdit({ endDate: null });
+    }
+  };
+  const handleFileChange = (e: React.ChangeEvent) => {
+    const target = e.target as HTMLInputElement;
+    if (target.files) {
+      setUploadedImage(target.files[0]);
+      editTripCover(props.id, target.files[0]);
     }
   };
   return (
@@ -129,6 +139,14 @@ const TripInfo = (props: TripInfoProps) => {
             {props.startDate} {props.endDate && ` - ${props.endDate}`}
           </span>
           <span>{props.endDate ? "Completed" : "Ongoing"}</span>
+          <div>
+            {uploadedImage && "image uploaded"}
+            <input
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+              onChange={handleFileChange}
+            />
+          </div>
         </div>
       )}
       <form onSubmit={handleTripEdit}>

@@ -5,7 +5,7 @@ import Day from "@/models/Day";
 import { auth } from "@/auth";
 import User from "@/models/User";
 import { TripData } from "@/types/trip";
-import { deleteImagesFolder, uploadImage } from "./cloudinary";
+import { deleteImage, deleteImagesFolder, uploadImage } from "./cloudinary";
 
 interface TripFormData {
   title: string;
@@ -66,6 +66,15 @@ export const editTrip = async (id: string, data: Partial<TripData>) => {
   if (!trip) {
     throw new Error("Trip not found!");
   }
+};
+export const editTripCover = async (id: string, file: File) => {
+  const trip = await Trip.findById(id);
+  if (!trip) {
+    throw new Error("Trip not found!");
+  }
+  await deleteImage(trip.coverImg);
+  trip.coverImg = await uploadImage(file, `/${id}/cover`);
+  await trip.save();
 };
 export const deleteTrip = async (id: string) => {
   try {
