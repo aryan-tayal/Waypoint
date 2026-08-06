@@ -1,10 +1,11 @@
 "use server";
 import dbConnect from "@/lib/mongodb";
 import Trip from "@/models/Trip";
+import Day from "@/models/Day";
 import { auth } from "@/auth";
 import User from "@/models/User";
 import { TripData } from "@/types/trip";
-import { uploadImage } from "./cloudinary";
+import { deleteImagesFolder, uploadImage } from "./cloudinary";
 
 interface TripFormData {
   title: string;
@@ -70,6 +71,8 @@ export const deleteTrip = async (id: string) => {
   try {
     await dbConnect();
     await Trip.findByIdAndDelete(id);
+    await Day.deleteMany({ trip: id });
+    await deleteImagesFolder(id);
     return true;
   } catch (e) {
     if (e instanceof Error) {
